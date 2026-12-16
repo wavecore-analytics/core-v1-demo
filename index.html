@@ -177,50 +177,81 @@ button, select { font: inherit; }
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 .action:hover { background: #edf5fc; border-color: #9dc2e0; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd9e5;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.icon-btn:hover { background: #edf5fc; border-color: #9dc2e0; }
 .tenant-slot:empty { display: none; }
 .tenant-slot {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding-left: 12px;
+  padding-left: 10px;
   border-left: 1px solid var(--line);
 }
-.tenant-slot-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
 .tenant-slot-logo {
-  height: 24px;
+  height: 26px;
   width: auto;
   display: block;
   object-fit: contain;
   background: #0d1620;
   padding: 3px 7px;
-  border-radius: 6px;
-}
-.tenant-slot-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.tenant-logout-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid #cbd9e5;
-  background: var(--paper);
-  color: var(--ink-soft);
   border-radius: 7px;
-  padding: 6px 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
-.tenant-logout-btn:hover {
+.more-menu-wrap {
+  position: relative;
+}
+.more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 196px;
+  padding: 5px;
+  border-radius: 11px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(10, 22, 36, 0.16);
+  z-index: 60;
+}
+.more-menu[hidden] { display: none; }
+.more-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.more-menu-item:hover { background: var(--paper); }
+.tenant-menu-slot:empty { display: none; }
+.tenant-menu-slot {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+.more-menu-logout {
+  color: var(--risk);
+}
+.more-menu-logout:hover {
   background: var(--risk-bg);
-  border-color: #f0b4ae;
   color: var(--risk);
 }
 
@@ -310,17 +341,21 @@ button, select { font: inherit; }
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--white);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
   border: 1px solid var(--line);
   border-radius: 12px;
+  overflow: hidden;
+}
+.metrics.metrics-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .metric {
-  padding: 20px 22px;
+  background: var(--white);
+  padding: 18px 20px;
   min-width: 0;
 }
-.metric:nth-child(odd) { border-right: 1px solid var(--line); }
-.metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 .metric-top {
   display: flex;
   justify-content: space-between;
@@ -329,11 +364,11 @@ button, select { font: inherit; }
 }
 .metric-label {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 .metric-value {
-  font-size: 1.55rem;
+  font-size: 1.38rem;
   font-weight: 750;
   letter-spacing: -0.03em;
   margin: 7px 0 5px;
@@ -874,9 +909,6 @@ select {
 }
 @media (max-width: 640px) {
   .metrics, .balance-grid { grid-template-columns: 1fr; }
-  .metric:nth-child(odd) { border-right: 0; }
-  .metric { border-bottom: 1px solid var(--line); }
-  .metric:last-child { border-bottom: 0; }
   .donut-wrap, .health-layout { grid-template-columns: 1fr; justify-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -904,6 +936,10 @@ select {
         <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7"><path d="M3 14l4.5-4.5 3.5 3L17 6"/><path d="M13 6h4v4"/></svg>
         Gelir &amp; Müşteri
       </a>
+      <a href="#karlilik">
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7"><path d="M4 15V9M10 15V5M16 15v-4"/><path d="M3 15h14"/></svg>
+        Kârlılık &amp; Tedarikçi
+      </a>
       <a href="#vade">
         <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>
         Vade &amp; Yaşlandırma
@@ -924,9 +960,23 @@ select {
       <span class="topbar-title">Finansal İzleme Paneli</span>
       <div class="topbar-right">
         <span class="period-tag">2026 Mali Dönemi</span>
-        <a class="action" style="text-decoration:none" href="./mobile.html">Mobil görünüm</a>
-        <button type="button" class="action" id="export-csv">↓ CSV indir</button>
         <div id="core-tenant-slot" class="tenant-slot"></div>
+        <div class="more-menu-wrap">
+          <button type="button" class="icon-btn" id="more-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Menü">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4.5" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="10" cy="15.5" r="1.65"/></svg>
+          </button>
+          <div class="more-menu" id="more-menu" role="menu" hidden>
+            <button type="button" class="more-menu-item" id="export-csv" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5m0 0l-3.5-3.5M10 12.5l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Raporu indir (CSV)</span>
+            </button>
+            <a class="more-menu-item" href="./mobile.html" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor"/></svg>
+              <span>Mobil görünüm</span>
+            </a>
+            <div id="core-tenant-menu-slot" class="tenant-menu-slot"></div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -957,6 +1007,22 @@ select {
             </div>
             <div class="metric-value">15.471.775<span class="metric-cur">TL</span></div>
             <small>Zirve ay: Ağu (2,03 Mn TL)</small>
+          </div>
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-label">Tedarikçi gideri</span>
+              <span class="badge badge-good">4 tedarikçi</span>
+            </div>
+            <div class="metric-value">10.125.334<span class="metric-cur">TL</span></div>
+            <small>48 alım faturası (KDV hariç)</small>
+          </div>
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-label">Net kâr &amp; kârlılık</span>
+              <span class="badge badge-good">%34,6 marj</span>
+            </div>
+            <div class="metric-value">5.346.442<span class="metric-cur">TL</span></div>
+            <small>Gelir − tedarikçi gideri</small>
           </div>
           <div class="metric">
             <div class="metric-top">
@@ -1029,6 +1095,57 @@ select {
           <div class="conc-foot" id="conc-foot">
             <span>En büyük müşteri: <strong>%37,7</strong></span>
             <span>İlk 3 müşteri: <strong>%71,1</strong></span>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-heading" id="karlilik">
+        <div>
+          <h2>Kârlılık ve ödeme yapılan firmalar</h2>
+          <p>Satış geliri ile tedarikçi alım giderleri karşılaştırılarak dönem net kârı ve kâr marjı hesaplanır.</p>
+        </div>
+      </div>
+      <section class="grid-rev" aria-label="Kârlılık ve tedarikçi ödemeleri">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Aylık gelir, gider ve kâr trendi</h3>
+              <p class="panel-sub" id="profit-sub">Net kâr: 5.346.442 TL · Kâr marjı %34,6</p>
+            </div>
+            <span class="badge badge-good">%34,6 kâr marjı</span>
+          </div>
+          <div id="profit-chart"></div>
+          <div class="readout" id="profit-readout">
+            <span>Toplam tedarikçi gideri: <strong>10.125.334 TL</strong> · Net kâr: <strong>5.346.442 TL</strong></span>
+            <span class="legend-inline">
+              <span><i class="swatch" style="background:#0078d4"></i>Satış geliri</span>
+              <span><i class="swatch" style="background:#e06d1b"></i>Tedarikçi gideri</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Ödeme yapılan firmalar (Tedarikçiler)</h3>
+              <p class="panel-sub">Tedarikçi bazında alım gideri, yapılan ödeme ve kalan borç durumu</p>
+            </div>
+            <span class="badge badge-good">4 tedarikçi</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tedarikçi</th>
+                  <th scope="col" class="num">Alım / Gider</th>
+                  <th scope="col" class="num">Pay</th>
+                  <th scope="col" class="num">Ödenen</th>
+                  <th scope="col" class="num">Ödenecek Borç</th>
+                  <th scope="col">Durum</th>
+                </tr>
+              </thead>
+              <tbody id="vendor-tbody"></tbody>
+            </table>
           </div>
         </article>
       </section>
@@ -1280,6 +1397,7 @@ function renderKPIs(rev, due, aging) {
   const bal = SNAP.balance_comparison;
 
   if (state.monthIdx !== null && rev[state.monthIdx]) {
+    grid.classList.add("metrics-4");
     const p = rev[state.monthIdx];
     const prev = state.monthIdx > 0 ? rev[state.monthIdx - 1] : null;
     const mom = prev && prev.net_revenue > 0 ? ((p.net_revenue - prev.net_revenue) / prev.net_revenue) * 100 : null;
@@ -1314,6 +1432,7 @@ function renderKPIs(rev, due, aging) {
   }
 
   if (cust) {
+    grid.classList.add("metrics-4");
     const openRec = cust.open_receivable;
     const ovRec = cust.overdue_receivable;
     const ovPct = openRec > 0 ? (100 * ovRec) / openRec : 0;
@@ -1332,18 +1451,22 @@ function renderKPIs(rev, due, aging) {
     return;
   }
 
+  grid.classList.remove("metrics-4");
   const peak = SNAP.monthly_revenue.find((p) => p.is_peak);
   const ovPct = bal.receivable_total > 0 ? (100 * bal.receivable_overdue) / bal.receivable_total : 0;
   const ovCls = ovPct >= 35 ? "risk" : (ovPct >= 18 ? "warn" : "good");
   const top1 = SNAP.customer_table[0];
+  const prof = SNAP.profitability || { net_expense: 0, net_profit: 0, profit_margin_pct: 0, purchase_invoice_count: 0, vendor_count: 0 };
 
   grid.innerHTML =
     `<div class="metric"><div class="metric-top"><span class="metric-label">KDV hariç net ciro</span><span class="badge badge-good">${SNAP.sales_invoice_count} fatura</span></div><div class="metric-value">${fmtNum(SNAP.total_net_revenue)}<span class="metric-cur">${esc(CUR)}</span></div><small>${peak ? `Zirve ay: ${peak.label} (${fmtCompact(peak.net_revenue)})` : "Dönem toplamı"}</small></div>`
+    + `<div class="metric"><div class="metric-top"><span class="metric-label">Tedarikçi gideri</span><span class="badge badge-good">${prof.vendor_count} tedarikçi</span></div><div class="metric-value">${fmtNum(prof.net_expense)}<span class="metric-cur">${esc(CUR)}</span></div><small>${prof.purchase_invoice_count} alım faturası (KDV hariç)</small></div>`
+    + `<div class="metric"><div class="metric-top"><span class="metric-label">Net kâr &amp; kârlılık</span><span class="badge badge-${prof.net_profit >= 0 ? "good" : "risk"}">${fmtPct(prof.profit_margin_pct)} marj</span></div><div class="metric-value">${fmtNum(prof.net_profit)}<span class="metric-cur">${esc(CUR)}</span></div><small>Gelir − tedarikçi gideri</small></div>`
     + `<div class="metric"><div class="metric-top"><span class="metric-label">Tahsil edilecek alacak</span><span class="badge badge-${ovCls}">${fmtPct(ovPct)} gecikmiş</span></div><div class="metric-value">${fmtNum(bal.receivable_total)}<span class="metric-cur">${esc(CUR)}</span></div><small>Gecikmiş alacak: ${esc(fmtMoney(bal.receivable_overdue))}</small></div>`
     + `<div class="metric"><div class="metric-top"><span class="metric-label">Ödenecek borç</span><span class="badge badge-${statusCls(SNAP.health.payable_status)}">${esc(SNAP.health.payable_status)}</span></div><div class="metric-value">${fmtNum(bal.payable_total)}<span class="metric-cur">${esc(CUR)}</span></div><small>Net pozisyon (Alacak − Borç): ${esc(fmtMoney(bal.net_open_position))}</small></div>`
     + `<div class="metric"><div class="metric-top"><span class="metric-label">Finansal skor</span><span class="badge badge-${statusCls(SNAP.health.overall_label)}">${esc(SNAP.health.overall_label)}</span></div><div class="metric-value">${SNAP.health.overall_score}<span class="metric-cur">/ 100</span></div><div class="meter" aria-hidden="true"><span class="fill-${statusCls(SNAP.health.overall_label)}" style="width:${SNAP.health.overall_score}%"></span></div></div>`;
 
-  brief.textContent = `Dönem net cirosu ${fmtCompact(SNAP.total_net_revenue)} (${SNAP.sales_invoice_count} satış faturası). ${peak ? `Zirve ay ${peak.label} (${fmtCompact(peak.net_revenue)}). ` : ""}${top1 ? `${top1.name} toplam cironun ${fmtPct(top1.share_pct)} payını oluşturuyor. ` : ""}Tahsil edilecek alacakların ${fmtPct(ovPct)} bölümü (${fmtCompact(bal.receivable_overdue)}) gecikmiş durumda; net pozisyon (Alacak − Borç) ${fmtCompact(bal.net_open_position)}.`;
+  brief.textContent = `Dönem net cirosu ${fmtCompact(SNAP.total_net_revenue)}, tedarikçi giderleri ${fmtCompact(prof.net_expense)} ve net kâr ${fmtCompact(prof.net_profit)} (${fmtPct(prof.profit_margin_pct)} kâr marjı). ${top1 ? `${top1.name} cironun ${fmtPct(top1.share_pct)} payını oluşturuyor. ` : ""}Tahsil edilecek alacakların ${fmtPct(ovPct)} bölümü (${fmtCompact(bal.receivable_overdue)}) gecikmiş durumda.`;
 }
 
 function renderGridBars(items, valueKey, colorFn, titleFn, kind) {
@@ -1674,7 +1797,63 @@ function renderAll() {
       `Yaklaşan vadeler toplamı: ${fmtMoney(upcomingSum)} · Ort. vade ${Math.round(SNAP.average_term_days)} gün`;
   }
 
+function renderProfitabilityAndVendors() {
+  const series = SNAP.monthly_profitability || [];
+  const chartEl = document.getElementById("profit-chart");
+  if (chartEl && series.length) {
+    const maxRaw = Math.max(0, ...series.map((p) => Math.max(p.net_revenue, p.net_expense)));
+    const maxVal = maxRaw > 0 ? maxRaw * 1.15 : 1;
+    const width = 560, height = 214, left = 46, right = 8, top = 16, bottom = 30;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const grid = [0, 0.33, 0.66, 1].map((t) => {
+      const y = top + plotH * (1 - t);
+      return `<line x1="${left}" y1="${y.toFixed(1)}" x2="${width - right}" y2="${y.toFixed(1)}" class="grid-line"/><text x="${left - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" class="y-label">${esc(fmtAxis(maxVal * t))}</text>`;
+    }).join("");
+    const step = plotW / series.length;
+    const bw = Math.max(8, Math.min(14, step * 0.34));
+    const bars = series.map((p, idx) => {
+      const revH = p.net_revenue > 0 ? Math.max(3, (p.net_revenue / maxVal) * plotH) : 2;
+      const expH = p.net_expense > 0 ? Math.max(3, (p.net_expense / maxVal) * plotH) : 2;
+      const cx = left + idx * step + step / 2;
+      const isSel = state.monthIdx === idx;
+      const cls = `bar-item${isSel ? " selected" : (state.monthIdx !== null ? " dimmed" : "")}`;
+      return `<g class="${cls}" data-kind="profit" data-index="${idx}" tabindex="0" role="button">`
+        + `<rect x="${(cx - bw - 1).toFixed(1)}" y="${(top + plotH - revH).toFixed(1)}" width="${bw.toFixed(1)}" height="${revH.toFixed(1)}" rx="3" fill="${isSel ? "#102b46" : "#0078d4"}"/>`
+        + `<rect x="${(cx + 1).toFixed(1)}" y="${(top + plotH - expH).toFixed(1)}" width="${bw.toFixed(1)}" height="${expH.toFixed(1)}" rx="3" fill="#e06d1b"/>`
+        + `<text x="${cx.toFixed(1)}" y="${height - 9}" text-anchor="middle" class="axis-label">${esc(p.label)}</text></g>`;
+    }).join("");
+    chartEl.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="bar-svg" role="img" aria-label="Aylık gelir ve tedarikçi gideri">${grid}${bars}</svg>`;
+    chartEl.querySelectorAll('.bar-item[data-kind="profit"]').forEach((el) => {
+      const idx = Number(el.dataset.index);
+      const p = series[idx];
+      const fullM = FULL_MONTHS[(p.month - 1) % 12] || p.label;
+      el.addEventListener("click", () => {
+        state.monthIdx = state.monthIdx === idx ? null : idx;
+        hideTip();
+        renderAll();
+      });
+      el.addEventListener("mouseenter", (e) => showTip(e, `${fullM} ${p.year} · Kârlılık`, `Gelir: ${fmtMoney(p.net_revenue)} · Gider: ${fmtMoney(p.net_expense)}`, `Net kâr: ${fmtMoney(p.net_profit)} (${fmtPct(p.profit_margin_pct)})`));
+      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseleave", hideTip);
+    });
+  }
+  const vtbody = document.getElementById("vendor-tbody");
+  if (vtbody) {
+    const vendors = SNAP.vendor_table || [];
+    vtbody.innerHTML = vendors.map((v) =>
+      `<tr>`
+      + `<td><strong>${esc(v.name)}</strong><span class="sub-code">${esc(v.code)} · ${v.invoice_count} alım faturası</span></td>`
+      + `<td class="num">${esc(fmtMoney(v.net_expense))}</td>`
+      + `<td class="num">${fmtPct(v.share_pct)}</td>`
+      + `<td class="num">${esc(fmtMoney(v.paid_amount))}</td>`
+      + `<td class="num${v.overdue_payable > 0 ? " overdue-cell" : ""}">${esc(fmtMoney(v.open_payable))}</td>`
+      + `<td><span class="badge badge-${statusCls(v.status)}">${esc(v.status)}</span></td></tr>`
+    ).join("");
+  }
+}
+
   renderDonut();
+  renderProfitabilityAndVendors();
   renderAging(aging);
   renderTable();
 
@@ -1730,14 +1909,39 @@ document.querySelectorAll(".nav a").forEach((link) => {
   });
 });
 
+const moreMenuBtn = document.getElementById("more-menu-btn");
+const moreMenu = document.getElementById("more-menu");
+function setMoreMenuOpen(open) {
+  if (!moreMenu || !moreMenuBtn) return;
+  moreMenu.hidden = !open;
+  moreMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if (moreMenuBtn && moreMenu) {
+  moreMenuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setMoreMenuOpen(moreMenu.hidden);
+  });
+  document.addEventListener("click", (e) => {
+    if (!moreMenu.hidden && !moreMenu.contains(e.target) && !moreMenuBtn.contains(e.target)) {
+      setMoreMenuOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMoreMenuOpen(false);
+  });
+}
+
 document.getElementById("export-csv").addEventListener("click", () => {
+  setMoreMenuOpen(false);
   const { rev, aging } = getActiveSeries();
   const cust = getCustomer(state.customer);
   const tag = cust ? cust.code : "tum-sirket";
   const rows = [
     ["Bolum", "Kapsam", "Kalem", "Tutar (" + CUR + ")", "Adet / Pay"],
     ...rev.map((p) => ["Aylik Ciro", cust ? cust.name : "Tum Sirket", `${p.label} ${p.year}`, p.net_revenue.toFixed(2), `${p.invoice_count} fatura`]),
+    ...(SNAP.monthly_profitability || []).map((p) => ["Aylik Kar", "Tum Sirket", `${p.label} ${p.year}`, p.net_profit.toFixed(2), `%${p.profit_margin_pct.toFixed(1)}`]),
     ...SNAP.customer_table.map((r) => ["Musteri", r.code, r.name, r.net_revenue.toFixed(2), `%${r.share_pct.toFixed(1)}`]),
+    ...(SNAP.vendor_table || []).map((v) => ["Tedarikci", v.code, v.name, v.net_expense.toFixed(2), `%${v.share_pct.toFixed(1)}`]),
     ...aging.map((b) => ["Yaslandirma", cust ? cust.name : "Tum Sirket", b.label, b.open_amount.toFixed(2), `${b.item_count} kalem`]),
   ];
   const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
