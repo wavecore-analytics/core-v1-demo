@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Core v1 · Finansal İzleme Paneli</title>
 <style>
 :root {
@@ -598,18 +601,19 @@ select {
   margin: 8px 0 14px;
 }
 .donut-svg {
-  width: 168px;
-  height: 168px;
+  width: 176px;
+  height: 176px;
   display: block;
 }
 .donut-total {
   fill: var(--ink);
-  font-size: 17px;
-  font-weight: 750;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .donut-sub {
   fill: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 .donut-legend {
@@ -972,7 +976,7 @@ select {
             <span class="badge badge-good" id="donut-badge">8 aktif firma</span>
           </div>
           <div class="donut-wrap">
-            <div id="donut-chart"><svg viewBox="0 0 184 184" class="donut-svg" role="img" aria-label="Müşteri gelir dağılımı"><circle cx="92" cy="92" r="68" fill="none" stroke="#edf2f7" stroke-width="24"/><circle cx="92.0" cy="92.0" r="68.0" fill="none" stroke="#0078d4" stroke-width="24" stroke-dasharray="159.10 427.26" stroke-dashoffset="-0.00" transform="rotate(-90 92.0 92.0)"><title>Firma A: 5.833.579 TL (%37,7)</title></circle><circle cx="92.0" cy="92.0" r="68.0" fill="none" stroke="#e06d1b" stroke-width="24" stroke-dasharray="79.83 427.26" stroke-dashoffset="-161.10" transform="rotate(-90 92.0 92.0)"><title>Firma B: 2.963.238 TL (%19,1)</title></circle><circle cx="92.0" cy="92.0" r="68.0" fill="none" stroke="#0f8a65" stroke-width="24" stroke-dasharray="58.67 427.26" stroke-dashoffset="-242.93" transform="rotate(-90 92.0 92.0)"><title>Firma C: 2.197.072 TL (%14,2)</title></circle><circle cx="92.0" cy="92.0" r="68.0" fill="none" stroke="#94a3b8" stroke-width="24" stroke-dasharray="121.66 427.26" stroke-dashoffset="-303.60" transform="rotate(-90 92.0 92.0)"><title>Diğer müşteriler: 4.477.886 TL (%28,9)</title></circle><text x="92" y="88" text-anchor="middle" class="donut-total">15,47 Mn</text><text x="92" y="106" text-anchor="middle" class="donut-sub">TL net ciro</text></svg></div>
+            <div id="donut-chart"><svg viewBox="0 0 184 184" class="donut-svg" role="img" aria-label="Müşteri gelir dağılımı"><circle cx="92" cy="92" r="70" fill="none" stroke="#edf2f7" stroke-width="20"/><circle cx="92.0" cy="92.0" r="70.0" fill="none" stroke="#0078d4" stroke-width="20" stroke-dasharray="163.83 439.82" stroke-dashoffset="-0.00" transform="rotate(-90 92.0 92.0)"><title>Firma A: 5.833.579 TL (%37,7)</title></circle><circle cx="92.0" cy="92.0" r="70.0" fill="none" stroke="#e06d1b" stroke-width="20" stroke-dasharray="82.24 439.82" stroke-dashoffset="-165.83" transform="rotate(-90 92.0 92.0)"><title>Firma B: 2.963.238 TL (%19,1)</title></circle><circle cx="92.0" cy="92.0" r="70.0" fill="none" stroke="#0f8a65" stroke-width="20" stroke-dasharray="60.46 439.82" stroke-dashoffset="-250.07" transform="rotate(-90 92.0 92.0)"><title>Firma C: 2.197.072 TL (%14,2)</title></circle><circle cx="92.0" cy="92.0" r="70.0" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="125.29 439.82" stroke-dashoffset="-312.53" transform="rotate(-90 92.0 92.0)"><title>Diğer müşteriler: 4.477.886 TL (%28,9)</title></circle><text x="92" y="88" text-anchor="middle" class="donut-total">15,47 Mn</text><text x="92" y="106" text-anchor="middle" class="donut-sub">TL net ciro</text></svg></div>
             <ul class="donut-legend" id="donut-legend"><li><span class="dot" style="background:#0078d4"></span><div class="leg-meta"><span class="leg-name">Firma A</span><span class="leg-amt">5,83 Mn TL</span></div><strong class="leg-pct">%37,7</strong></li><li><span class="dot" style="background:#e06d1b"></span><div class="leg-meta"><span class="leg-name">Firma B</span><span class="leg-amt">2,96 Mn TL</span></div><strong class="leg-pct">%19,1</strong></li><li><span class="dot" style="background:#0f8a65"></span><div class="leg-meta"><span class="leg-name">Firma C</span><span class="leg-amt">2,20 Mn TL</span></div><strong class="leg-pct">%14,2</strong></li><li><span class="dot" style="background:#94a3b8"></span><div class="leg-meta"><span class="leg-name">Diğer müşteriler</span><span class="leg-amt">4,48 Mn TL</span></div><strong class="leg-pct">%28,9</strong></li></ul>
           </div>
           <div class="conc-foot" id="conc-foot">
@@ -1380,7 +1384,7 @@ function renderDonut() {
     document.getElementById("donut-badge").textContent = `${SNAP.customer_table.length} aktif firma`;
   }
 
-  const r = 64, circ = 2 * Math.PI * r;
+  const r = 70, circ = 2 * Math.PI * r;
   let offset = 0;
   const selCust = getCustomer(state.customer);
   const segs = items.map((it, idx) => {
@@ -1388,7 +1392,7 @@ function renderDonut() {
     const len = Math.max(0, circ * frac - 2);
     const isActive = state.customer !== "ALL" && it.code === state.customer;
     const isDim = state.customer !== "ALL" && !isActive;
-    const seg = `<circle class="donut-slice${isDim ? " dim-slice" : ""}" data-code="${esc(it.code)}" data-name="${esc(it.name)}" data-amt="${it.amt}" data-pct="${it.pct}" cx="84" cy="84" r="${r}" fill="none" stroke="${DONUT_COLORS[Math.min(idx, 3)]}" stroke-width="${isActive ? 25 : 22}" stroke-dasharray="${len.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 84 84)"/>`;
+    const seg = `<circle class="donut-slice${isDim ? " dim-slice" : ""}" data-code="${esc(it.code)}" data-name="${esc(it.name)}" data-amt="${it.amt}" data-pct="${it.pct}" cx="92" cy="92" r="${r}" fill="none" stroke="${DONUT_COLORS[Math.min(idx, 3)]}" stroke-width="${isActive ? 23 : 20}" stroke-dasharray="${len.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 92 92)"/>`;
     offset += circ * frac;
     return seg;
   }).join("");
@@ -1405,11 +1409,11 @@ function renderDonut() {
   }
 
   document.getElementById("donut-chart").innerHTML =
-    `<svg viewBox="0 0 168 168" class="donut-svg" role="img" aria-label="Müşteri gelir dağılımı">`
-    + `<circle cx="84" cy="84" r="${r}" fill="none" stroke="#e6eef5" stroke-width="22"/>`
+    `<svg viewBox="0 0 184 184" class="donut-svg" role="img" aria-label="Müşteri gelir dağılımı">`
+    + `<circle cx="92" cy="92" r="${r}" fill="none" stroke="#e6eef5" stroke-width="20"/>`
     + segs
-    + `<text x="84" y="79" text-anchor="middle" class="donut-total">${esc(centerMain)}</text>`
-    + `<text x="84" y="96" text-anchor="middle" class="donut-sub">${esc(centerSub)}</text></svg>`;
+    + `<text x="92" y="88" text-anchor="middle" class="donut-total">${esc(centerMain)}</text>`
+    + `<text x="92" y="106" text-anchor="middle" class="donut-sub">${esc(centerSub)}</text></svg>`;
 
   document.getElementById("donut-legend").innerHTML = items.map((it, idx) => {
     const isActive = state.customer !== "ALL" && it.code === state.customer;

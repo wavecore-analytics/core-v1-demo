@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Core v1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>Core v1 · Mobil Finansal İzleme</title>
 <style>
 :root {
@@ -734,13 +741,13 @@ body.mode-fluid .status-bar { display: none; }
 }
 
 .donut-svg {
-  width: 128px;
-  height: 128px;
+  width: 136px;
+  height: 136px;
   flex: none;
 }
 
-.donut-total { font-size: 18px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
-.donut-sub { font-size: 10.5px; fill: var(--muted); font-weight: 600; }
+.donut-total { font-size: 13.5px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.donut-sub { font-size: 9.5px; fill: var(--muted); font-weight: 600; }
 .donut-seg { cursor: pointer; transition: opacity 150ms ease; }
 .donut-seg.dimmed { opacity: 0.3; }
 
@@ -1990,7 +1997,7 @@ function renderTrendTab() {
     });
   }
 
-  const cx = 64, cy = 64, r = 47, circ = 2 * Math.PI * r;
+  const cx = 68, cy = 68, r = 52, circ = 2 * Math.PI * r;
   let offset = 0;
   const rings = shares.map((s, idx) => {
     const frac = totalNet > 0 ? Math.max(0, s.net_revenue) / totalNet : 0;
@@ -1998,7 +2005,7 @@ function renderTrendTab() {
     const gap = shares.length > 1 && seg > 5 ? 2 : 0;
     const color = DONUT_COLORS[Math.min(idx, 3)];
     const dimmed = state.customer !== "ALL" && s.code !== state.customer;
-    const html = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="18" `
+    const html = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="15" `
       + `class="donut-seg${dimmed ? " dimmed" : ""}" data-code="${esc(s.code)}" `
       + `stroke-dasharray="${Math.max(0, seg - gap).toFixed(2)} ${circ.toFixed(2)}" `
       + `stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
@@ -2007,11 +2014,11 @@ function renderTrendTab() {
   }).join("");
 
   document.getElementById("mobile-donut").innerHTML =
-    `<svg viewBox="0 0 128 128" class="donut-svg" role="img" aria-label="${esc(donutTitle)}">`
-    + `<circle cx="64" cy="64" r="47" fill="none" stroke="#edf2f7" stroke-width="18"/>`
+    `<svg viewBox="0 0 136 136" class="donut-svg" role="img" aria-label="${esc(donutTitle)}">`
+    + `<circle cx="68" cy="68" r="52" fill="none" stroke="#edf2f7" stroke-width="15"/>`
     + rings
-    + `<text x="64" y="61" text-anchor="middle" class="donut-total">${esc(fmtCompact(totalNet, false))}</text>`
-    + `<text x="64" y="76" text-anchor="middle" class="donut-sub">${esc(CUR)}</text></svg>`;
+    + `<text x="68" y="66" text-anchor="middle" class="donut-total">${esc(fmtCompact(totalNet, false))}</text>`
+    + `<text x="68" y="80" text-anchor="middle" class="donut-sub">${esc(CUR)}</text></svg>`;
 
   const legEl = document.getElementById("mobile-donut-legend");
   legEl.innerHTML = shares.map((s, idx) => {
