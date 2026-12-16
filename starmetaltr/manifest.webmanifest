@@ -4,8 +4,8 @@
   "description": "Star Metal — Core v1 finansal izleme paneli",
   "start_url": "./mobile.html",
   "display": "standalone",
-  "background_color": "#f7f8fa",
-  "theme_color": "#102b46",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "tr",
   "icons": [
     {

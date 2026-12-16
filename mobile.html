@@ -214,6 +214,69 @@ body.mode-fluid .status-bar { display: none; }
   padding: 10px 16px 10px;
 }
 
+.tenant-slot:empty {
+  display: none;
+}
+
+.tenant-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tenant-slot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tenant-slot-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  background: #0d1620;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.tenant-slot-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tenant-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.tenant-logout-btn:hover {
+  border-color: #f0b4ae;
+  background: var(--risk-bg);
+  color: var(--risk);
+}
+
 @media (max-width: 768px), (display-mode: standalone) {
   .app-header {
     padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
@@ -321,11 +384,13 @@ body.mode-fluid .status-bar { display: none; }
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 8px;
   overflow-x: auto;
   scrollbar-width: none;
   padding-bottom: 2px;
 }
+
+.chip-strip[hidden] { display: none; }
 
 .chip-strip::-webkit-scrollbar { display: none; }
 
@@ -837,6 +902,8 @@ body.mode-fluid .status-bar { display: none; }
   gap: 6px;
   margin-top: 10px;
 }
+
+.terms-pills[hidden] { display: none; }
 
 .term-pill {
   padding: 5px 9px;
@@ -1355,6 +1422,7 @@ body.mode-fluid .status-bar { display: none; }
     </div>
 
     <div class="app-header">
+      <div id="core-tenant-slot" class="tenant-slot"></div>
       <div class="app-header-top">
         <div class="app-brand">
           <svg class="brand-mark" viewBox="0 0 64 34" fill="none" aria-hidden="true">
@@ -1366,7 +1434,7 @@ body.mode-fluid .status-bar { display: none; }
         </div>
         <div class="header-actions">
           <button type="button" class="scope-trigger" id="scope-trigger" aria-haspopup="dialog">
-            <span class="scope-trigger-text" id="scope-trigger-text">Tüm Şirket</span>
+            <span class="scope-trigger-text" id="scope-trigger-text">Tüm Müşteriler</span>
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <button type="button" class="icon-btn" id="export-csv-btn" title="CSV indir" aria-label="CSV indir">
@@ -1374,7 +1442,7 @@ body.mode-fluid .status-bar { display: none; }
           </button>
         </div>
       </div>
-      <div class="chip-strip" id="chip-strip" aria-label="Hızlı firma filtreleri"></div>
+      <div class="chip-strip" id="chip-strip" aria-label="Aktif filtreler" hidden></div>
     </div>
 
     <main class="app-scroll" id="app-scroll">
@@ -1390,12 +1458,12 @@ body.mode-fluid .status-bar { display: none; }
           <p class="hero-sub" id="hero-sub"></p>
           <div class="hero-metrics">
             <div>
-              <span class="hero-mini-label">Açık alacak</span>
+              <span class="hero-mini-label">Tahsil edilecek alacak</span>
               <span class="hero-mini-val" id="hero-open-val"></span>
               <span class="hero-mini-sub" id="hero-open-sub"></span>
             </div>
             <div>
-              <span class="hero-mini-label">Vadesi geçmiş</span>
+              <span class="hero-mini-label">Gecikmiş alacak</span>
               <span class="hero-mini-val" id="hero-overdue-val"></span>
               <span class="hero-mini-sub" id="hero-overdue-sub"></span>
             </div>
@@ -1447,14 +1515,14 @@ body.mode-fluid .status-bar { display: none; }
           </div>
           <div id="trend-main-chart"></div>
           <div class="month-drawer" id="trend-month-drawer" hidden></div>
-          <div class="terms-pills"><span class="term-pill">30 gün · 72 fatura</span><span class="term-pill">45 gün · 48 fatura</span><span class="term-pill">60 gün · 48 fatura</span><span class="term-pill">90 gün · 24 fatura</span></div>
+          <div class="terms-pills" id="trend-terms-pills" hidden><span class="term-pill">30 gün vade · %35 · 6,81 Mn TL</span><span class="term-pill">45 gün vade · %44 · 8,36 Mn TL</span><span class="term-pill">60 gün vade · %18 · 3,41 Mn TL</span><span class="term-pill">90 gün vade · %3 · 600 B TL</span></div>
         </article>
 
         <article class="card">
           <div class="card-head">
             <div>
               <h2 class="card-title" id="donut-title">Müşteri gelir dağılımı</h2>
-              <p class="card-sub">Dilime veya firmaya dokunarak filtreleyin</p>
+              <p class="card-sub">Dilime veya müşteriye dokunarak filtreleyin</p>
             </div>
           </div>
           <div class="donut-wrap">
@@ -1464,7 +1532,7 @@ body.mode-fluid .status-bar { display: none; }
         </article>
       </section>
 
-      <section class="tab-panel" id="tab-risk" aria-label="Risk ve firma skoru">
+      <section class="tab-panel" id="tab-risk" aria-label="Risk ve finansal skor">
         <article class="card">
           <div class="card-head">
             <div>
@@ -1477,8 +1545,8 @@ body.mode-fluid .status-bar { display: none; }
           <div class="chart-hint">
             <span>Kovaya dokunun</span>
             <span class="legend-inline">
-              <span><i class="swatch" style="background:#0078d4"></i>V. gelm.</span>
-              <span><i class="swatch" style="background:#e06d1b"></i>Gecikmiş</span>
+              <span><i class="swatch" style="background:#0078d4"></i>Vadesi gelm.</span>
+              <span><i class="swatch" style="background:#e06d1b"></i>Gecikmiş alacak</span>
             </span>
           </div>
           <div class="month-drawer" id="risk-aging-drill" hidden></div>
@@ -1486,23 +1554,23 @@ body.mode-fluid .status-bar { display: none; }
 
         <article class="balance-card">
           <h3>Alacak ve borç dengesi</h3>
-          <p class="card-sub">Açık alacaklar ile tedarikçi ödemeleri</p>
+          <p class="card-sub">Tahsil edilecek alacaklar ile ödenecek tedarikçi borçları</p>
           <div class="bal-section">
-            <div class="bal-sec-head"><span>Alacak tarafı</span><span>8.432.942 TL</span></div>
-            <div class="bal-row"><span>Vadesi gelmemiş</span><strong>6.129.349 TL</strong></div>
+            <div class="bal-sec-head"><span>Tahsil edilecek alacaklar</span><span>8.432.942 TL</span></div>
+            <div class="bal-row"><span>Vadesi gelmemiş alacak</span><strong>6.129.349 TL</strong></div>
             <div class="bal-track"><span style="width:100.0%;background:#7dc4ff"></span></div>
-            <div class="bal-row"><span>Vadesi geçmiş</span><strong>2.303.593 TL</strong></div>
+            <div class="bal-row"><span>Gecikmiş alacak</span><strong>2.303.593 TL</strong></div>
             <div class="bal-track"><span style="width:37.6%;background:#f08036"></span></div>
           </div>
           <div class="bal-section">
-            <div class="bal-sec-head"><span>Borç tarafı</span><span>3.910.561 TL</span></div>
-            <div class="bal-row"><span>Yaklaşan ödemeler</span><strong>3.267.684 TL</strong></div>
+            <div class="bal-sec-head"><span>Ödenecek borçlar</span><span>3.910.561 TL</span></div>
+            <div class="bal-row"><span>Vadesi gelmemiş borç</span><strong>3.267.684 TL</strong></div>
             <div class="bal-track"><span style="width:53.3%;background:#7dc4ff"></span></div>
-            <div class="bal-row"><span>Vadesi geçmiş</span><strong>642.877 TL</strong></div>
+            <div class="bal-row"><span>Gecikmiş borç</span><strong>642.877 TL</strong></div>
             <div class="bal-track"><span style="width:10.5%;background:#f08036"></span></div>
           </div>
           <div class="bal-net">
-            <span>Net açık pozisyon</span>
+            <span>Net pozisyon (Alacak − Borç)</span>
             <strong>4.522.381 TL</strong>
           </div>
         </article>
@@ -1510,13 +1578,13 @@ body.mode-fluid .status-bar { display: none; }
         <article class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Firma skoru</h2>
-              <p class="card-sub">Dört boyutta finansal sağlık özeti</p>
+              <h2 class="card-title">Finansal skor</h2>
+              <p class="card-sub">Dört boyutta şirket sağlığı özeti</p>
             </div>
             <span class="badge badge-good">74 / 100</span>
           </div>
           <div class="score-header">
-            <svg viewBox="0 0 96 96" class="ring-svg" role="img" aria-label="Firma skoru 74 / 100, İyi"><circle cx="48" cy="48" r="38" fill="none" stroke="#e6eef5" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke="#0078d4" stroke-width="9" stroke-linecap="round" stroke-dasharray="176.7 238.8" transform="rotate(-90 48 48)"/><text x="48" y="47" text-anchor="middle" class="ring-score">74</text><text x="48" y="63" text-anchor="middle" class="ring-label">İyi</text></svg>
+            <svg viewBox="0 0 96 96" class="ring-svg" role="img" aria-label="Finansal skor 74 / 100, İyi"><circle cx="48" cy="48" r="38" fill="none" stroke="#e6eef5" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke="#0078d4" stroke-width="9" stroke-linecap="round" stroke-dasharray="176.7 238.8" transform="rotate(-90 48 48)"/><text x="48" y="47" text-anchor="middle" class="ring-score">74</text><text x="48" y="63" text-anchor="middle" class="ring-label">İyi</text></svg>
             <div>
               <div class="card-title">İyi performans</div>
               <p class="card-sub">Alacak: İyi · Borç: Dengeli</p>
@@ -1526,19 +1594,19 @@ body.mode-fluid .status-bar { display: none; }
         </article>
       </section>
 
-      <section class="tab-panel" id="tab-firms" aria-label="Firmalar">
+      <section class="tab-panel" id="tab-firms" aria-label="Müşteriler">
         <div class="card-head" style="margin-bottom:8px">
           <div>
-            <h2 class="card-title">Firmalar</h2>
-            <p class="card-sub" id="firms-heading-sub">Detay ve filtre için bir firmaya dokunun</p>
+            <h2 class="card-title">Müşteriler</h2>
+            <p class="card-sub" id="firms-heading-sub">Detay ve filtre için bir müşteriye dokunun</p>
           </div>
         </div>
         <div class="search-row">
-          <input type="search" id="firm-search" class="search-input" placeholder="Firma adı veya kod ara..." aria-label="Firma ara">
+          <input type="search" id="firm-search" class="search-input" placeholder="Müşteri adı veya kod ara..." aria-label="Müşteri ara">
           <select id="firm-sort" class="sort-select" aria-label="Sıralama">
             <option value="rev">Ciroya göre</option>
-            <option value="overdue">Gecikmeye göre</option>
-            <option value="open">Açık alacağa göre</option>
+            <option value="overdue">Gecikmiş alacağa göre</option>
+            <option value="open">Tahsil edilecek alacağa göre</option>
           </select>
         </div>
         <div class="status-pills" role="group" aria-label="Durum filtresi">
@@ -1566,7 +1634,7 @@ body.mode-fluid .status-bar { display: none; }
       </button>
       <button type="button" class="tab-btn" data-tab="firms" role="tab" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        <span>Firmalar</span>
+        <span>Müşteriler</span>
       </button>
     </nav>
 
@@ -1581,7 +1649,7 @@ body.mode-fluid .status-bar { display: none; }
   </div>
 </div>
 <script>
-const SNAP = {"currency": "TL", "as_of": "2026-10-15", "average_term_days": 43.8, "total_net_revenue": 15471775.35, "sales_invoice_count": 192, "balance_comparison": {"receivable_not_due": 6129349.19, "receivable_overdue": 2303592.51, "receivable_total": 8432941.7, "payable_upcoming": 3267684.22, "payable_overdue": 642876.54, "payable_total": 3910560.76, "outgoing_ex_vat": 15976607.35, "outgoing_inc_vat": 19171928.88, "incoming_ex_vat": 10125333.76, "incoming_inc_vat": 12150400.5, "net_open_position": 4522380.94}, "health": {"overall_score": 74, "overall_label": "İyi", "receivable_status": "İyi", "payable_status": "Dengeli"}, "monthly_revenue": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 685066.53, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 827889.55, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 878192.65, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 1251269.9, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 1377489.99, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 1249385.63, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 1602214.27, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 2029115.38, "invoice_count": 16, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 1749774.26, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 1612045.9, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 1256778.26, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 952553.03, "invoice_count": 16, "is_peak": false}], "customer_monthly_revenue": {"M001": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 160509.56, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 211304.55, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 224098.15, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 392119.85, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 482250.99, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 533612.05, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 782659.08, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 1078907.12, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 822181.92, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 590023.32, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 334452.5, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 221459.96, "invoice_count": 2, "is_peak": false}], "M002": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 219240.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 285143.41, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 296555.09, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 355756.61, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 291136.9, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 213484.45, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 208556.51, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 217086.17, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 205792.37, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 244071.95, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 243900.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 182513.95, "invoice_count": 2, "is_peak": false}], "M003": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 81478.17, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 97299.99, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 103230.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 143285.34, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 134535.65, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 117007.35, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 189054.68, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 253463.22, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 262627.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 286899.71, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 289799.44, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 238390.31, "invoice_count": 2, "is_peak": false}], "M004": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 57822.7, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 60370.98, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 80990.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 135131.39, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 202451.36, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 111792.47, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 99707.6, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 132493.33, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 164573.93, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 202040.73, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 129027.06, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 72035.65, "invoice_count": 2, "is_peak": false}], "M005": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 61503.79, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 55665.59, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 68853.85, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 91324.23, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 106208.49, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 106686.86, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 128106.04, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 137443.52, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 107947.4, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 101442.59, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 81474.1, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 82510.11, "invoice_count": 2, "is_peak": false}], "M006": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 66183.47, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 70778.62, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 51899.4, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 52792.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 52093.02, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 43015.33, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 47102.76, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 57941.06, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 67880.16, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 79820.18, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 83943.09, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 81510.65, "invoice_count": 2, "is_peak": false}], "M007": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 24189.62, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 30346.54, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 34321.63, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 54460.77, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 74497.84, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 86602.68, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 95416.65, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 83286.35, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 53911.31, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 43934.1, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 35871.67, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 28660.96, "invoice_count": 2, "is_peak": false}], "M008": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 14138.79, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 16979.87, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 18243.36, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 26399.27, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 34315.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 37184.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 51610.95, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 68494.61, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 64859.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 63813.32, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 58309.96, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 45471.44, "invoice_count": 2, "is_peak": false}]}, "due_calendar": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 18747.22, "installment_count": 8, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 31363.18, "installment_count": 14, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 40055.78, "installment_count": 17, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 56935.5, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 77401.47, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 162778.05, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 565277.24, "installment_count": 17, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 737039.09, "installment_count": 15, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 1619883.55, "installment_count": 16, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 1894275.28, "installment_count": 16, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 1515897.15, "installment_count": 16, "is_upcoming": true}], "customer_due_calendar": {"M001": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 4853.12, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 10142.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 11487.45, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 17464.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 23718.66, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 81542.75, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 396361.79, "installment_count": 3, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 378327.3, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 822463.1, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 782871.31, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 494571.85, "installment_count": 2, "is_upcoming": true}], "M002": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 2987.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 3822.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 3937.29, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 4759.06, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 4028.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 3074.06, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 7462.04, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 29182.9, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 141240.39, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 284911.25, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 279263.57, "installment_count": 2, "is_upcoming": true}], "M003": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 4399.82, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 5254.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 5574.46, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 7737.41, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 18609.95, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 38567.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 102126.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 219112.54, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 289941.03, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 316737.28, "installment_count": 2, "is_upcoming": true}], "M004": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 9714.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 10142.33, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 13606.39, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 22702.08, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 34011.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 38519.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 64877.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 114545.02, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 168610.27, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 223052.97, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 142445.87, "installment_count": 2, "is_upcoming": true}], "M005": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 398.45, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 700.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 1133.62, "installment_count": 3, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 1095.89, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 1274.5, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 1280.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 6149.09, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 23090.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 106220.24, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 99819.51, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 80170.52, "installment_count": 2, "is_upcoming": true}], "M006": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 794.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 849.34, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 622.79, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 633.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 625.12, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 516.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 1324.47, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 5998.95, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 36412.31, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 78543.06, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 82600.0, "installment_count": 2, "is_upcoming": true}], "M007": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 1306.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 1638.72, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 1853.37, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 2940.89, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 10422.73, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 28387.57, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 51785.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 72897.43, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 59518.09, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 48503.25, "installment_count": 2, "is_upcoming": true}], "M008": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 2375.32, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 2852.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 3064.88, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 8812.31, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 22147.87, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 31982.4, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 52927.27, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 75618.06, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 71604.81, "installment_count": 2, "is_upcoming": true}]}, "receivable_aging": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 6129349.19, "item_count": 66, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 1204671.57, "item_count": 16, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 585718.13, "item_count": 16, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 256578.8, "item_count": 16, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 256624.01, "item_count": 78, "is_overdue": true}], "customer_aging": {"M001": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 2172801.95, "item_count": 8, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 725025.58, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 338108.73, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 128066.89, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 79395.28, "item_count": 10, "is_overdue": true}], "M002": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 896031.25, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 45041.04, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 12672.31, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 3115.76, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 21188.59, "item_count": 11, "is_overdue": true}], "M003": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 1314473.25, "item_count": 9, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 151713.69, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 68444.45, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 29613.72, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 26937.1, "item_count": 9, "is_overdue": true}], "M004": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 526440.77, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 146930.22, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 90674.59, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 57666.06, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 100043.73, "item_count": 11, "is_overdue": true}], "M005": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 367400.22, "item_count": 8, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 23090.51, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 6149.09, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 1280.24, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 4602.67, "item_count": 10, "is_overdue": true}], "M006": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 271506.78, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 10759.96, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 2506.38, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 551.83, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 3801.46, "item_count": 11, "is_overdue": true}], "M007": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 222528.37, "item_count": 9, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 59216.96, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 39309.21, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 19538.86, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 9904.09, "item_count": 9, "is_overdue": true}], "M008": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 358166.6, "item_count": 11, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 42893.61, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 27853.37, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 16745.44, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 10751.09, "item_count": 7, "is_overdue": true}]}, "customer_table": [{"code": "M001", "name": "Firma A", "net_revenue": 5833579.05, "share_pct": 37.7, "invoice_count": 24, "open_receivable": 3443398.43, "overdue_receivable": 1270596.48, "status": "İzlenmeli"}, {"code": "M002", "name": "Firma B", "net_revenue": 2963238.28, "share_pct": 19.15, "invoice_count": 24, "open_receivable": 978048.95, "overdue_receivable": 82017.7, "status": "İyi"}, {"code": "M003", "name": "Firma C", "net_revenue": 2197072.34, "share_pct": 14.2, "invoice_count": 24, "open_receivable": 1591182.21, "overdue_receivable": 276708.96, "status": "İyi"}, {"code": "M004", "name": "Firma D", "net_revenue": 1448437.63, "share_pct": 9.36, "invoice_count": 24, "open_receivable": 921755.37, "overdue_receivable": 395314.6, "status": "İzlenmeli"}, {"code": "M005", "name": "Firma E", "net_revenue": 1129166.57, "share_pct": 7.3, "invoice_count": 24, "open_receivable": 402522.73, "overdue_receivable": 35122.51, "status": "İyi"}, {"code": "M006", "name": "Firma F", "net_revenue": 754960.18, "share_pct": 4.88, "invoice_count": 24, "open_receivable": 289126.41, "overdue_receivable": 17619.63, "status": "İyi"}, {"code": "M007", "name": "Firma G", "net_revenue": 645500.12, "share_pct": 4.17, "invoice_count": 24, "open_receivable": 350497.49, "overdue_receivable": 127969.12, "status": "İzlenmeli"}, {"code": "M008", "name": "Firma H", "net_revenue": 499821.18, "share_pct": 3.23, "invoice_count": 24, "open_receivable": 456410.11, "overdue_receivable": 98243.51, "status": "İyi"}]};
+const SNAP = {"currency": "TL", "as_of": "2026-10-15", "average_term_days": 43.8, "total_net_revenue": 15471775.35, "sales_invoice_count": 192, "balance_comparison": {"receivable_not_due": 6129349.19, "receivable_overdue": 2303592.51, "receivable_total": 8432941.7, "payable_upcoming": 3267684.22, "payable_overdue": 642876.54, "payable_total": 3910560.76, "outgoing_ex_vat": 15976607.35, "outgoing_inc_vat": 19171928.88, "incoming_ex_vat": 10125333.76, "incoming_inc_vat": 12150400.5, "net_open_position": 4522380.94}, "health": {"overall_score": 74, "overall_label": "İyi", "receivable_status": "İyi", "payable_status": "Dengeli"}, "monthly_revenue": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 685066.53, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 827889.55, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 878192.65, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 1251269.9, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 1377489.99, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 1249385.63, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 1602214.27, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 2029115.38, "invoice_count": 16, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 1749774.26, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 1612045.9, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 1256778.26, "invoice_count": 16, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 952553.03, "invoice_count": 16, "is_peak": false}], "customer_monthly_revenue": {"M001": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 160509.56, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 211304.55, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 224098.15, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 392119.85, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 482250.99, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 533612.05, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 782659.08, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 1078907.12, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 822181.92, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 590023.32, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 334452.5, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 221459.96, "invoice_count": 2, "is_peak": false}], "M002": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 219240.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 285143.41, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 296555.09, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 355756.61, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 291136.9, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 213484.45, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 208556.51, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 217086.17, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 205792.37, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 244071.95, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 243900.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 182513.95, "invoice_count": 2, "is_peak": false}], "M003": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 81478.17, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 97299.99, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 103230.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 143285.34, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 134535.65, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 117007.35, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 189054.68, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 253463.22, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 262627.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 286899.71, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 289799.44, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 238390.31, "invoice_count": 2, "is_peak": false}], "M004": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 57822.7, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 60370.98, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 80990.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 135131.39, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 202451.36, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 111792.47, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 99707.6, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 132493.33, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 164573.93, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 202040.73, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 129027.06, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 72035.65, "invoice_count": 2, "is_peak": false}], "M005": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 61503.79, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 55665.59, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 68853.85, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 91324.23, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 106208.49, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 106686.86, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 128106.04, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 137443.52, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 107947.4, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 101442.59, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 81474.1, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 82510.11, "invoice_count": 2, "is_peak": false}], "M006": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 66183.47, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 70778.62, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 51899.4, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 52792.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 52093.02, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 43015.33, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 47102.76, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 57941.06, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 67880.16, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 79820.18, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 83943.09, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 81510.65, "invoice_count": 2, "is_peak": false}], "M007": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 24189.62, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 30346.54, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 34321.63, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 54460.77, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 74497.84, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 86602.68, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 95416.65, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 83286.35, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 53911.31, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 43934.1, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 35871.67, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 28660.96, "invoice_count": 2, "is_peak": false}], "M008": [{"year": 2026, "month": 1, "label": "Oca", "net_revenue": 14138.79, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 2, "label": "Şub", "net_revenue": 16979.87, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 3, "label": "Mar", "net_revenue": 18243.36, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 4, "label": "Nis", "net_revenue": 26399.27, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 5, "label": "May", "net_revenue": 34315.74, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 6, "label": "Haz", "net_revenue": 37184.44, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 7, "label": "Tem", "net_revenue": 51610.95, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 8, "label": "Ağu", "net_revenue": 68494.61, "invoice_count": 2, "is_peak": true}, {"year": 2026, "month": 9, "label": "Eyl", "net_revenue": 64859.43, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 10, "label": "Eki", "net_revenue": 63813.32, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 11, "label": "Kas", "net_revenue": 58309.96, "invoice_count": 2, "is_peak": false}, {"year": 2026, "month": 12, "label": "Ara", "net_revenue": 45471.44, "invoice_count": 2, "is_peak": false}]}, "due_calendar": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 18747.22, "installment_count": 8, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 31363.18, "installment_count": 14, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 40055.78, "installment_count": 17, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 56935.5, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 77401.47, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 162778.05, "installment_count": 16, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 565277.24, "installment_count": 17, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 737039.09, "installment_count": 15, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 1619883.55, "installment_count": 16, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 1894275.28, "installment_count": 16, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 1515897.15, "installment_count": 16, "is_upcoming": true}], "customer_due_calendar": {"M001": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 4853.12, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 10142.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 11487.45, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 17464.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 23718.66, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 81542.75, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 396361.79, "installment_count": 3, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 378327.3, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 822463.1, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 782871.31, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 494571.85, "installment_count": 2, "is_upcoming": true}], "M002": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 2987.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 3822.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 3937.29, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 4759.06, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 4028.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 3074.06, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 7462.04, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 29182.9, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 141240.39, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 284911.25, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 279263.57, "installment_count": 2, "is_upcoming": true}], "M003": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 4399.82, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 5254.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 5574.46, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 7737.41, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 18609.95, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 38567.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 102126.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 219112.54, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 289941.03, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 316737.28, "installment_count": 2, "is_upcoming": true}], "M004": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 9714.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 10142.33, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 13606.39, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 22702.08, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 34011.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 38519.83, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 64877.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 114545.02, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 168610.27, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 223052.97, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 142445.87, "installment_count": 2, "is_upcoming": true}], "M005": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 398.45, "installment_count": 1, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 700.21, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 1133.62, "installment_count": 3, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 1095.89, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 1274.5, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 1280.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 6149.09, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 23090.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 106220.24, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 99819.51, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 80170.52, "installment_count": 2, "is_upcoming": true}], "M006": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 794.2, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 849.34, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 622.79, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 633.51, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 625.12, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 516.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 1324.47, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 5998.95, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 36412.31, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 78543.06, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 82600.0, "installment_count": 2, "is_upcoming": true}], "M007": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 1306.24, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 1638.72, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 1853.37, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 2940.89, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 10422.73, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 28387.57, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 51785.18, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 72897.43, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 59518.09, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 48503.25, "installment_count": 2, "is_upcoming": true}], "M008": [{"year": 2026, "month": 1, "label": "Oca", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 2, "label": "Şub", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 3, "label": "Mar", "expected_amount": 0.0, "installment_count": 0, "is_upcoming": false}, {"year": 2026, "month": 4, "label": "Nis", "expected_amount": 2375.32, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 5, "label": "May", "expected_amount": 2852.62, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 6, "label": "Haz", "expected_amount": 3064.88, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 7, "label": "Tem", "expected_amount": 8812.31, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 8, "label": "Ağu", "expected_amount": 22147.87, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 9, "label": "Eyl", "expected_amount": 31982.4, "installment_count": 2, "is_upcoming": false}, {"year": 2026, "month": 10, "label": "Eki", "expected_amount": 52927.27, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 11, "label": "Kas", "expected_amount": 75618.06, "installment_count": 2, "is_upcoming": true}, {"year": 2026, "month": 12, "label": "Ara", "expected_amount": 71604.81, "installment_count": 2, "is_upcoming": true}]}, "receivable_aging": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 6129349.19, "item_count": 66, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 1204671.57, "item_count": 16, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 585718.13, "item_count": 16, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 256578.8, "item_count": 16, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 256624.01, "item_count": 78, "is_overdue": true}], "customer_aging": {"M001": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 2172801.95, "item_count": 8, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 725025.58, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 338108.73, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 128066.89, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 79395.28, "item_count": 10, "is_overdue": true}], "M002": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 896031.25, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 45041.04, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 12672.31, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 3115.76, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 21188.59, "item_count": 11, "is_overdue": true}], "M003": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 1314473.25, "item_count": 9, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 151713.69, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 68444.45, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 29613.72, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 26937.1, "item_count": 9, "is_overdue": true}], "M004": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 526440.77, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 146930.22, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 90674.59, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 57666.06, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 100043.73, "item_count": 11, "is_overdue": true}], "M005": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 367400.22, "item_count": 8, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 23090.51, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 6149.09, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 1280.24, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 4602.67, "item_count": 10, "is_overdue": true}], "M006": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 271506.78, "item_count": 7, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 10759.96, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 2506.38, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 551.83, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 3801.46, "item_count": 11, "is_overdue": true}], "M007": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 222528.37, "item_count": 9, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 59216.96, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 39309.21, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 19538.86, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 9904.09, "item_count": 9, "is_overdue": true}], "M008": [{"key": "not_due", "label": "Vadesi gelmemiş", "open_amount": 358166.6, "item_count": 11, "is_overdue": false}, {"key": "1_30", "label": "1–30 gün", "open_amount": 42893.61, "item_count": 2, "is_overdue": true}, {"key": "31_60", "label": "31–60 gün", "open_amount": 27853.37, "item_count": 2, "is_overdue": true}, {"key": "61_90", "label": "61–90 gün", "open_amount": 16745.44, "item_count": 2, "is_overdue": true}, {"key": "90_plus", "label": "90+ gün", "open_amount": 10751.09, "item_count": 7, "is_overdue": true}]}, "customer_table": [{"code": "M001", "name": "Müşteri A", "net_revenue": 5833579.05, "share_pct": 37.7, "invoice_count": 24, "open_receivable": 3443398.43, "overdue_receivable": 1270596.48, "status": "İzlenmeli"}, {"code": "M002", "name": "Müşteri B", "net_revenue": 2963238.28, "share_pct": 19.15, "invoice_count": 24, "open_receivable": 978048.95, "overdue_receivable": 82017.7, "status": "İyi"}, {"code": "M003", "name": "Müşteri C", "net_revenue": 2197072.34, "share_pct": 14.2, "invoice_count": 24, "open_receivable": 1591182.21, "overdue_receivable": 276708.96, "status": "İyi"}, {"code": "M004", "name": "Müşteri D", "net_revenue": 1448437.63, "share_pct": 9.36, "invoice_count": 24, "open_receivable": 921755.37, "overdue_receivable": 395314.6, "status": "İzlenmeli"}, {"code": "M005", "name": "Müşteri E", "net_revenue": 1129166.57, "share_pct": 7.3, "invoice_count": 24, "open_receivable": 402522.73, "overdue_receivable": 35122.51, "status": "İyi"}, {"code": "M006", "name": "Müşteri F", "net_revenue": 754960.18, "share_pct": 4.88, "invoice_count": 24, "open_receivable": 289126.41, "overdue_receivable": 17619.63, "status": "İyi"}, {"code": "M007", "name": "Müşteri G", "net_revenue": 645500.12, "share_pct": 4.17, "invoice_count": 24, "open_receivable": 350497.49, "overdue_receivable": 127969.12, "status": "İzlenmeli"}, {"code": "M008", "name": "Müşteri H", "net_revenue": 499821.18, "share_pct": 3.23, "invoice_count": 24, "open_receivable": 456410.11, "overdue_receivable": 98243.51, "status": "İyi"}]};
 const CUR = SNAP.currency || "TL";
 const DONUT_COLORS = ["#0078d4", "#e06d1b", "#0f8a65", "#94a3b8"];
 const FULL_MONTHS = [
@@ -1773,12 +1841,15 @@ function renderMonthDrawer(containerId) {
 function renderHeaderAndChips() {
   const cust = getCustRow(state.customer);
   const trigger = document.getElementById("scope-trigger");
-  document.getElementById("scope-trigger-text").textContent = cust ? cust.name : "Tüm Şirket";
+  document.getElementById("scope-trigger-text").textContent = cust ? cust.name : "Tüm Müşteriler";
   trigger.classList.toggle("filtered", state.customer !== "ALL");
 
   const strip = document.getElementById("chip-strip");
   const chips = [];
 
+  if (cust) {
+    chips.push(`<button type="button" class="chip context-chip" data-action="clear-customer">${esc(cust.name)} ×</button>`);
+  }
   if (state.monthIdx !== null) {
     const p = SNAP.monthly_revenue[state.monthIdx];
     const fullM = FULL_MONTHS[(p.month - 1) % 12] || p.label;
@@ -1788,26 +1859,23 @@ function renderHeaderAndChips() {
     const b = SNAP.receivable_aging.find((x) => x.key === state.agingKey);
     chips.push(`<button type="button" class="chip context-chip" data-action="clear-aging">${esc(b ? b.label : state.agingKey)} ×</button>`);
   }
-  if (state.customer !== "ALL" || state.monthIdx !== null || state.agingKey !== null) {
+
+  if (chips.length === 0) {
+    strip.hidden = true;
+    strip.innerHTML = "";
+    return;
+  }
+
+  if (chips.length > 1) {
     chips.push(`<button type="button" class="chip clear-chip" data-action="clear-all">Sıfırla</button>`);
   }
 
-  chips.push(`<button type="button" class="chip${state.customer === "ALL" ? " active" : ""}" data-firm="ALL">Tümü</button>`);
-  SNAP.customer_table.forEach((r) => {
-    chips.push(`<button type="button" class="chip${state.customer === r.code ? " active" : ""}" data-firm="${esc(r.code)}">${esc(r.name)}</button>`);
-  });
-
+  strip.hidden = false;
   strip.innerHTML = chips.join("");
-  strip.querySelectorAll("[data-firm]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const code = btn.dataset.firm;
-      state.customer = (code === state.customer && code !== "ALL") ? "ALL" : code;
-      renderAll();
-    });
-  });
   strip.querySelectorAll("[data-action]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const act = btn.dataset.action;
+      if (act === "clear-customer") state.customer = "ALL";
       if (act === "clear-month") state.monthIdx = null;
       if (act === "clear-aging") state.agingKey = null;
       if (act === "clear-all") { state.customer = "ALL"; state.monthIdx = null; state.agingKey = null; }
@@ -1861,7 +1929,7 @@ function renderHomeTab() {
       kpi2Cls = statusCls(cust.status);
     } else {
       const topM = getMonthCustomerBreakdown(state.monthIdx)[0];
-      kpi2Label = `${p.label} lider firma`;
+      kpi2Label = `${p.label} lider müşteri`;
       kpi2Val = topM ? topM.name : "—";
       kpi2Meta = topM ? fmtCompact(topM.m_rev) : "";
       kpi2Badge = topM ? fmtPct(topM.m_share) : "—";
@@ -1880,14 +1948,14 @@ function renderHomeTab() {
     const upcomingSum = dueSeries.filter((m) => m.is_upcoming).reduce((a, m) => a + m.expected_amount, 0);
     kpi1Label = "Yaklaşan tahsilat";
     kpi1Val = fmtCompact(upcomingSum);
-    kpi1Meta = `Ort. vade ${Math.round(SNAP.average_term_days)} gün`;
+    kpi1Meta = `Ort. tahsilat vadesi ${Math.round(SNAP.average_term_days)} gün`;
     kpi1Badge = "Takvim";
     kpi1Cls = "info";
 
-    kpi2Label = cust ? "Durum & risk" : "Net pozisyon";
+    kpi2Label = cust ? "Tahsilat durumu" : "Net pozisyon";
     kpi2Val = cust ? cust.status : fmtCompact(bal.net_open_position);
-    kpi2Meta = cust ? `Gecikme: ${fmtPct(ovPct)}` : `Borç: ${fmtCompact(bal.payable_total)}`;
-    kpi2Badge = cust ? fmtPct(ovPct) : "Pozitif";
+    kpi2Meta = cust ? `Gecikmiş alacak: ${fmtPct(ovPct)}` : `Alacak − Borç (Borç: ${fmtCompact(bal.payable_total)})`;
+    kpi2Badge = cust ? fmtPct(ovPct) : "Alacak lehine";
     kpi2Cls = cust ? statusCls(cust.status) : "good";
   }
 
@@ -1898,9 +1966,9 @@ function renderHomeTab() {
   pillEl.className = `hero-pill ${heroPillCls}`;
   document.getElementById("hero-sub").textContent = heroSub;
   document.getElementById("hero-open-val").textContent = fmtCompact(openRec);
-  document.getElementById("hero-open-sub").textContent = cust ? `${cust.code} açık bakiye` : `Toplam alacak`;
+  document.getElementById("hero-open-sub").textContent = cust ? `${cust.code} · tahsil edilecek` : "Vadesi gelmemiş + gecikmiş";
   document.getElementById("hero-overdue-val").textContent = fmtCompact(overdueRec);
-  document.getElementById("hero-overdue-sub").textContent = `Açık alacağın ${fmtPct(ovPct)} oranı`;
+  document.getElementById("hero-overdue-sub").textContent = `Toplam alacağın ${fmtPct(ovPct)} oranı`;
 
   const scoreCls = statusCls(SNAP.health.overall_label);
   const ovBadgeCls = ovPct >= 35 ? "risk" : (ovPct >= 18 ? "warn" : "good");
@@ -1915,13 +1983,13 @@ function renderHomeTab() {
       + `<span class="kpi-tile-val">${esc(kpi2Val)}</span>`
       + `<span class="kpi-tile-meta">${esc(kpi2Meta)}</span></button>`,
     `<button type="button" class="kpi-tile" data-jump="risk">`
-      + `<span class="kpi-tile-top"><span class="kpi-tile-label">Gecikme oranı</span><span class="badge badge-${ovBadgeCls}">${ovPct >= 18 ? "Takip" : "Kontrollü"}</span></span>`
+      + `<span class="kpi-tile-top"><span class="kpi-tile-label">Alacak gecikme oranı</span><span class="badge badge-${ovBadgeCls}">${ovPct >= 18 ? "Takip" : "Kontrollü"}</span></span>`
       + `<span class="kpi-tile-val">${fmtPct(ovPct)}</span>`
-      + `<span class="kpi-tile-meta">${esc(fmtCompact(overdueRec))} gecikmiş</span></button>`,
+      + `<span class="kpi-tile-meta">${esc(fmtCompact(overdueRec))} gecikmiş alacak</span></button>`,
     `<button type="button" class="kpi-tile" data-jump="risk">`
-      + `<span class="kpi-tile-top"><span class="kpi-tile-label">Firma skoru</span><span class="badge badge-${scoreCls}">${esc(SNAP.health.overall_label)}</span></span>`
+      + `<span class="kpi-tile-top"><span class="kpi-tile-label">Finansal skor</span><span class="badge badge-${scoreCls}">${esc(SNAP.health.overall_label)}</span></span>`
       + `<span class="kpi-tile-val">${SNAP.health.overall_score} / 100</span>`
-      + `<span class="kpi-tile-meta">4 boyutta sağlık özeti</span></button>`,
+      + `<span class="kpi-tile-meta">4 boyutta şirket sağlığı</span></button>`,
   ].join("");
 
   kpiGrid.querySelectorAll("[data-jump]").forEach((btn) => {
@@ -1943,8 +2011,8 @@ function renderHomeTab() {
   const alertEl = document.getElementById("home-alert");
   if (riskiest && riskiest.overdue_receivable > 0) {
     alertEl.hidden = false;
-    document.getElementById("alert-title").textContent = `En yüksek gecikme: ${riskiest.name}`;
-    document.getElementById("alert-sub").textContent = `${fmtMoney(riskiest.overdue_receivable)} vadesi geçmiş · Detay için dokunun`;
+    document.getElementById("alert-title").textContent = `En yüksek gecikmiş alacak: ${riskiest.name}`;
+    document.getElementById("alert-sub").textContent = `${fmtMoney(riskiest.overdue_receivable)} tahsilat gecikmesi · Detay için dokunun`;
     alertEl.onclick = () => openFirmSheet(riskiest.code);
   } else {
     alertEl.hidden = true;
@@ -1977,6 +2045,8 @@ function renderTrendTab() {
   );
   bindBarClicks("trend-main-chart", "trend-main");
   renderMonthDrawer("trend-month-drawer");
+  const termsEl = document.getElementById("trend-terms-pills");
+  if (termsEl) termsEl.hidden = isRev;
 
   const isMonth = state.monthIdx !== null;
   let breakdown, totalNet, donutTitle;
@@ -2068,9 +2138,9 @@ function renderRiskTab() {
   const ovPct = totalOpen > 0 ? (100 * overdueAmt / totalOpen) : 0;
 
   document.getElementById("risk-aging-sub").textContent =
-    `${cust ? cust.name + " · " : ""}Açık alacak: ${fmtMoney(totalOpen)}`;
+    `${cust ? cust.name + " · " : ""}Tahsil edilecek alacak: ${fmtMoney(totalOpen)}`;
   const badge = document.getElementById("risk-aging-badge");
-  badge.textContent = `${overdueItems} gecikmiş`;
+  badge.textContent = `${overdueItems} gecikmiş fatura`;
   badge.className = `badge badge-${ovPct >= 35 ? "risk" : (ovPct >= 18 ? "warn" : "good")}`;
 
   const maxVal = Math.max(...aging.map((b) => Math.max(0, b.open_amount)), 0) * 1.2 || 1;
@@ -2124,7 +2194,7 @@ function renderRiskTab() {
 
     drill.hidden = false;
     drill.innerHTML = `<div class="month-drawer-head">`
-      + `<span class="month-drawer-title">${esc(bMeta ? bMeta.label : "")} · Firma kırılımı</span>`
+      + `<span class="month-drawer-title">${esc(bMeta ? bMeta.label : "")} · Müşteri kırılımı</span>`
       + `<button type="button" class="text-btn" id="close-risk-drill">Kapat ×</button></div>`
       + `<div class="bucket-firms">${firms.map((f) =>
         `<button type="button" class="bucket-firm-btn" data-open-firm="${esc(f.code)}">`
@@ -2152,7 +2222,7 @@ function renderFirmsTab() {
       ...r, disp_rev: r.m_rev, disp_share: r.m_share, disp_cnt: r.m_cnt,
     }));
   } else {
-    document.getElementById("firms-heading-sub").textContent = "Detay ve filtre için bir firmaya dokunun";
+    document.getElementById("firms-heading-sub").textContent = "Detay ve filtre için bir müşteriye dokunun";
     rows = SNAP.customer_table.map((r) => ({
       ...r, disp_rev: r.net_revenue, disp_share: r.share_pct, disp_cnt: r.invoice_count,
     }));
@@ -2175,7 +2245,7 @@ function renderFirmsTab() {
 
   const list = document.getElementById("firm-list");
   if (!rows.length) {
-    list.innerHTML = `<div class="empty-state">Arama veya durum filtresine uyan firma bulunamadı.</div>`;
+    list.innerHTML = `<div class="empty-state">Arama veya durum filtresine uyan müşteri bulunamadı.</div>`;
     return;
   }
 
@@ -2187,8 +2257,8 @@ function renderFirmsTab() {
       + `<span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span></div>`
       + `<div class="firm-metrics">`
       + `<div class="firm-m"><span>${isMonth ? "Ay cirosu" : "Net ciro"}</span><strong>${esc(fmtCompact(r.disp_rev))}</strong></div>`
-      + `<div class="firm-m"><span>Açık alacak</span><strong>${esc(fmtCompact(r.open_receivable))}</strong></div>`
-      + `<div class="firm-m"><span>Gecikmiş</span><strong class="${r.overdue_receivable > 0 ? "overdue" : ""}">${esc(fmtCompact(r.overdue_receivable))}</strong></div>`
+      + `<div class="firm-m"><span>Tahsil edilecek</span><strong>${esc(fmtCompact(r.open_receivable))}</strong></div>`
+      + `<div class="firm-m"><span>Gecikmiş alacak</span><strong class="${r.overdue_receivable > 0 ? "overdue" : ""}">${esc(fmtCompact(r.overdue_receivable))}</strong></div>`
       + `</div></button>`;
   }).join("");
 
@@ -2203,17 +2273,17 @@ function openPickerSheet() {
   const body = document.getElementById("sheet-body");
   const rows = [
     `<button type="button" class="picker-row${state.customer === "ALL" ? " active" : ""}" data-pick="ALL">`
-      + `<div><strong>Tüm Şirket</strong><span>${SNAP.sales_invoice_count} fatura · ${esc(fmtCompact(SNAP.total_net_revenue))}</span></div>`
+      + `<div><strong>Tüm Müşteriler</strong><span>${SNAP.sales_invoice_count} fatura · ${esc(fmtCompact(SNAP.total_net_revenue))}</span></div>`
       + `<span class="badge badge-info">Tümü</span></button>`,
     ...SNAP.customer_table.map((r) =>
       `<button type="button" class="picker-row${state.customer === r.code ? " active" : ""}" data-pick="${esc(r.code)}">`
-      + `<div><strong>${esc(r.name)}</strong><span>${esc(fmtCompact(r.net_revenue))} ciro · ${esc(fmtCompact(r.overdue_receivable))} gecikmiş</span></div>`
+      + `<div><strong>${esc(r.name)}</strong><span>${esc(fmtCompact(r.net_revenue))} ciro · ${esc(fmtCompact(r.overdue_receivable))} gecikmiş alacak</span></div>`
       + `<span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span></button>`
     ),
   ].join("");
 
-  body.innerHTML = `<div class="sheet-head"><div><h3 class="sheet-title">Firma seçimi</h3>`
-    + `<p class="sheet-sub">Tüm sekmelerdeki grafikleri seçili firmaya göre güncelleyin</p></div>`
+  body.innerHTML = `<div class="sheet-head"><div><h3 class="sheet-title">Müşteri seçimi</h3>`
+    + `<p class="sheet-sub">Tüm sekmelerdeki grafikleri seçili müşteriye göre güncelleyin</p></div>`
     + `<button type="button" class="sheet-close" id="sheet-close-btn" aria-label="Kapat">×</button></div>`
     + `<div class="picker-list">${rows}</div>`;
 
@@ -2224,7 +2294,7 @@ function openPickerSheet() {
       closeSheet();
       renderAll();
       const c = getCustRow(state.customer);
-      showToast(c ? `${c.name} filtresi uygulandı` : "Tüm Şirket görünümüne geçildi");
+      showToast(c ? `${c.name} filtresi uygulandı` : "Tüm Müşteriler görünümüne geçildi");
     });
   });
   document.getElementById("sheet-backdrop").classList.add("open");
@@ -2247,15 +2317,15 @@ function openFirmSheet(code) {
     + `<div class="sheet-kpis">`
     + `<div class="sheet-kpi"><span>Yıllık net ciro</span><strong>${esc(fmtMoney(r.net_revenue))}</strong></div>`
     + `<div class="sheet-kpi"><span>Zirve ay</span><strong>${peak ? `${esc(peak.label)} (${esc(fmtCompact(peak.net_revenue))})` : "—"}</strong></div>`
-    + `<div class="sheet-kpi"><span>Açık alacak</span><strong>${esc(fmtMoney(r.open_receivable))}</strong></div>`
-    + `<div class="sheet-kpi"><span>Vadesi geçmiş (${fmtPct(ovPct)})</span><strong>${esc(fmtMoney(r.overdue_receivable))}</strong></div>`
+    + `<div class="sheet-kpi"><span>Tahsil edilecek alacak</span><strong>${esc(fmtMoney(r.open_receivable))}</strong></div>`
+    + `<div class="sheet-kpi"><span>Gecikmiş alacak (${fmtPct(ovPct)})</span><strong>${esc(fmtMoney(r.overdue_receivable))}</strong></div>`
     + `</div>`
     + `<div class="card" style="margin-bottom:0"><div class="card-head"><div><h4 class="card-title">Aylık ciro eğrisi</h4>`
-    + `<p class="card-sub">Firma bazlı 12 aylık seyir</p></div><span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span></div>`
+    + `<p class="card-sub">Müşteri bazlı 12 aylık seyir</p></div><span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span></div>`
     + renderBarsSvg(series, "net_revenue", (p) => (p.is_peak ? "#102b46" : "#0078d4"), null, "sheet-rev")
     + `</div>`
     + `<div class="sheet-actions">`
-    + `<button type="button" class="primary-btn" id="sheet-apply-btn">${isFiltered ? "Tüm Şirkete Dön" : "Paneli Bu Firmaya Filtrele"}</button>`
+    + `<button type="button" class="primary-btn" id="sheet-apply-btn">${isFiltered ? "Tüm Müşterilere Dön" : "Paneli Bu Müşteriye Filtrele"}</button>`
     + `<button type="button" class="secondary-btn" id="sheet-csv-btn">↓ CSV</button></div>`;
 
   document.getElementById("sheet-close-btn").addEventListener("click", closeSheet);
@@ -2263,7 +2333,7 @@ function openFirmSheet(code) {
     state.customer = isFiltered ? "ALL" : code;
     closeSheet();
     renderAll();
-    showToast(isFiltered ? "Tüm Şirket görünümü açıldı" : `${r.name} tüm sekmelere uygulandı`);
+    showToast(isFiltered ? "Tüm Müşteriler görünümü açıldı" : `${r.name} tüm sekmelere uygulandı`);
   });
   document.getElementById("sheet-csv-btn").addEventListener("click", () => exportCsv(code));
   document.getElementById("sheet-backdrop").classList.add("open");
