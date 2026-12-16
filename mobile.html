@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102b46">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Core v1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -174,9 +174,6 @@ body.mode-fluid .phone-shell {
     border: 0;
     box-shadow: none;
   }
-  .app-header {
-    padding-top: max(10px, env(safe-area-inset-top));
-  }
 }
 
 .status-bar {
@@ -215,6 +212,18 @@ body.mode-fluid .status-bar { display: none; }
   background: var(--white);
   border-bottom: 1px solid var(--line-soft);
   padding: 10px 16px 10px;
+}
+
+@media (max-width: 768px), (display-mode: standalone) {
+  .app-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
+  }
+}
+
+@media (display-mode: standalone) {
+  .app-header {
+    padding-top: max(28px, calc(env(safe-area-inset-top, 0px) + 18px));
+  }
 }
 
 .app-header-top {
@@ -1106,7 +1115,7 @@ body.mode-fluid .status-bar { display: none; }
   grid-template-columns: repeat(4, 1fr);
   background: var(--white);
   border-top: 1px solid var(--line);
-  padding: 6px 6px max(10px, env(safe-area-inset-bottom));
+  padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 8px);
 }
 
 .tab-btn {
