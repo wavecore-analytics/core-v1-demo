@@ -161,17 +161,21 @@ body.mode-fluid .phone-shell {
   box-shadow: none;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 768px), (display-mode: standalone) {
   .proto-bar { display: none; }
   .stage { padding: 0; min-height: 100dvh; }
   .phone-shell {
     width: 100%;
+    max-width: none;
     height: 100dvh;
     max-height: none;
     min-height: 100dvh;
     border-radius: 0;
     border: 0;
     box-shadow: none;
+  }
+  .app-header {
+    padding-top: max(10px, env(safe-area-inset-top));
   }
 }
 
@@ -190,7 +194,7 @@ body.mode-fluid .phone-shell {
 }
 
 body.mode-fluid .status-bar { display: none; }
-@media (max-width: 520px) { .status-bar { display: none; } }
+@media (max-width: 768px), (display-mode: standalone) { .status-bar { display: none; } }
 
 .notch-pill {
   width: 96px;
@@ -1102,7 +1106,7 @@ body.mode-fluid .status-bar { display: none; }
   grid-template-columns: repeat(4, 1fr);
   background: var(--white);
   border-top: 1px solid var(--line);
-  padding: 6px 6px 10px;
+  padding: 6px 6px max(10px, env(safe-area-inset-bottom));
 }
 
 .tab-btn {
