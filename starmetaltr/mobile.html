@@ -136,6 +136,23 @@ h1 { margin: 0 0 6px; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.0
 }
 .alert.show { display: block; }
 .field { margin-bottom: 14px; }
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  user-select: none;
+  cursor: pointer;
+}
+.remember-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
 label {
   display: block;
   margin-bottom: 6px;
@@ -237,6 +254,10 @@ button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
         <label for="password">Şifre</label>
         <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
       </div>
+      <label class="remember-row" for="remember-me">
+        <input id="remember-me" type="checkbox" checked>
+        <span>Oturumu bu cihazda açık tut (30 gün)</span>
+      </label>
       <button id="submit-btn" type="submit">Panele Giriş Yap</button>
     </form>
     <div class="footer-meta">
@@ -295,17 +316,50 @@ button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
     document.close();
   }
 
+  var REMEMBER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function clearSavedKeys() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function readSavedKey() {
+    try {
+      var rawLocal = localStorage.getItem(STORAGE_KEY);
+      if (rawLocal) {
+        if (rawLocal.charAt(0) === "{") {
+          var parsed = JSON.parse(rawLocal);
+          if (parsed && parsed.k && (!parsed.exp || Date.now() < parsed.exp)) {
+            return parsed.k;
+          }
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          return rawLocal;
+        }
+      }
+    } catch (e) {}
+    try {
+      var rawSession = sessionStorage.getItem(STORAGE_KEY);
+      if (rawSession) return rawSession;
+    } catch (e) {}
+    return null;
+  }
+
   async function trySavedSession() {
     try {
-      var saved = sessionStorage.getItem(STORAGE_KEY);
+      var saved = readSavedKey();
       if (!saved) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Oturum açılıyor...";
       var rawKey = b64ToBytes(saved);
       var aesKey = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
       var payload = await fetchPayload();
       var html = await decryptWithKey(payload, aesKey);
       mountHtml(html);
     } catch (_) {
-      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      clearSavedKeys();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Panele Giriş Yap";
     }
   }
 
@@ -314,6 +368,8 @@ button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
     clearError();
     var user = (document.getElementById("username").value || "").trim().toLowerCase();
     var pass = document.getElementById("password").value || "";
+    var rememberEl = document.getElementById("remember-me");
+    var keepLoggedIn = !rememberEl || rememberEl.checked;
     if (!user || !pass) {
       showError("Lütfen kullanıcı adı ve şifre girin.");
       return;
@@ -339,7 +395,18 @@ button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
       );
       var html = await decryptWithKey(payload, aesKey);
       var exported = new Uint8Array(await crypto.subtle.exportKey("raw", aesKey));
-      try { sessionStorage.setItem(STORAGE_KEY, bytesToB64(exported)); } catch (e) {}
+      var keyB64 = bytesToB64(exported);
+      try { sessionStorage.setItem(STORAGE_KEY, keyB64); } catch (e) {}
+      if (keepLoggedIn) {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ k: keyB64, exp: Date.now() + REMEMBER_TTL_MS })
+          );
+        } catch (e) {}
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      }
       mountHtml(html);
     } catch (_) {
       showError("Kullanıcı adı veya şifre hatalı.");
