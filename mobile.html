@@ -1411,6 +1411,115 @@ body.mode-fluid .status-bar { display: none; }
   cursor: pointer;
 }
 
+.m-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.m-action-info { min-width: 0; }
+.m-action-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-action-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.m-action-meta strong { color: var(--orange); }
+
+.m-remind-btn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m-tone-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.m-tone-btn {
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.m-tone-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.m-draft-box {
+  width: 100%;
+  min-height: 112px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #fbfcfe;
+  resize: vertical;
+}
+
+.m-rule-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.m-rule-strip label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
 .picker-list {
   display: flex;
   flex-direction: column;
@@ -1621,6 +1730,21 @@ body.mode-fluid .status-bar { display: none; }
       </section>
 
       <section class="tab-panel" id="tab-risk" aria-label="Risk ve finansal skor">
+        <article class="card" id="mobile-action-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Aksiyon Merkezi</h2>
+              <p class="card-sub">Gecikmiş alacaklar için tek tıkla hatırlatma</p>
+            </div>
+            <span class="badge badge-warn" id="mobile-action-badge"></span>
+          </div>
+          <div class="m-action-list" id="mobile-action-list"></div>
+          <div class="m-rule-strip">
+            <span>Haftalık onaylı özet (Pzt 09:00)</span>
+            <label><input type="checkbox" id="m-weekly-rule" checked> Aktif</label>
+          </div>
+        </article>
+
         <article class="card">
           <div class="card-head">
             <div>
@@ -2561,7 +2685,7 @@ function openFirmSheet(code) {
     + `</div>`
     + `<div class="sheet-actions">`
     + `<button type="button" class="primary-btn" id="sheet-apply-btn">${isFiltered ? "Tüm Müşterilere Dön" : "Paneli Bu Müşteriye Filtrele"}</button>`
-    + `<button type="button" class="secondary-btn" id="sheet-csv-btn">↓ CSV</button></div>`;
+    + `${r.overdue_receivable > 0 ? `<button type="button" class="secondary-btn" id="sheet-remind-btn">Hatırlat</button>` : `<button type="button" class="secondary-btn" id="sheet-csv-btn">↓ CSV</button>`}</div>`;
 
   document.getElementById("sheet-close-btn").addEventListener("click", closeSheet);
   document.getElementById("sheet-apply-btn").addEventListener("click", () => {
@@ -2570,8 +2694,129 @@ function openFirmSheet(code) {
     renderAll();
     showToast(isFiltered ? "Tüm Müşteriler görünümü açıldı" : `${r.name} tüm sekmelere uygulandı`);
   });
-  document.getElementById("sheet-csv-btn").addEventListener("click", () => exportCsv(code));
+  const remindBtn = document.getElementById("sheet-remind-btn");
+  if (remindBtn) remindBtn.addEventListener("click", () => openReminderSheet(code));
+  const csvBtn = document.getElementById("sheet-csv-btn");
+  if (csvBtn) csvBtn.addEventListener("click", () => exportCsv(code));
   document.getElementById("sheet-backdrop").classList.add("open");
+}
+
+function getMobileReminded() {
+  try { return JSON.parse(localStorage.getItem("core_v1_reminded_v1") || "{}"); } catch (_) { return {}; }
+}
+
+function saveMobileReminded(map) {
+  try { localStorage.setItem("core_v1_reminded_v1", JSON.stringify(map)); } catch (_) {}
+}
+
+function buildMobileDraft(r, tone) {
+  const overdueStr = fmtMoney(r.overdue_receivable);
+  const openStr = fmtMoney(r.open_receivable);
+  if (tone === "eskalasyon") {
+    return {
+      subject: `Acil Ödeme Hatırlatması — ${r.name} (${overdueStr})`,
+      body: `Sayın ${r.name} Finans Ekibi,\n\n${SNAP.as_of} itibarıyla cari hesabınızda toplam ${openStr} açık bakiye olup ${overdueStr} tutarındaki kısım vadesini aşmıştır. 2 iş günü içinde ödeme ve dekont paylaşımınızı rica ederiz.`,
+      wa: `Merhaba, ${r.name} cari hesabında ${overdueStr} vadesi geçmiş bakiye (toplam ${openStr}) görünmektedir. Ödeme planı paylaşabilir misiniz?`,
+    };
+  }
+  if (tone === "resmi") {
+    return {
+      subject: `Vadesi Geçen Bakiye Bildirimi — ${r.name} (${overdueStr})`,
+      body: `Sayın ${r.name} Muhasebe Departmanı,\n\n${SNAP.as_of} itibarıyla ${openStr} açık bakiyenizin ${overdueStr} tutarındaki kısmının vadesi geçmiştir. Güncel ödeme planınızı rica ederiz.`,
+      wa: `Merhaba ${r.name} finans ekibi, ${overdueStr} vadesi geçen bakiye hakkında ödeme planı paylaşabilir misiniz? Teşekkürler.`,
+    };
+  }
+  return {
+    subject: `Ödeme Hatırlatması — ${r.name} (${overdueStr})`,
+    body: `Merhaba ${r.name} Finans Ekibi,\n\nKısa bir hatırlatma: ${SNAP.as_of} itibarıyla ${overdueStr} vadesi geçmiş bakiye görünmektedir. Ödemeniz gerçekleştiyse dikkate almayabilirsiniz.`,
+    wa: `Merhaba, kısa bir hatırlatma: ${r.name} hesabında ${overdueStr} vadesi geçmiş bakiye görünmektedir. Teşekkürler.`,
+  };
+}
+
+function openReminderSheet(code, tone) {
+  const r = getCustRow(code);
+  if (!r) return;
+  const activeTone = tone || (r.overdue_receivable >= 400000 ? "eskalasyon" : (r.overdue_receivable >= 150000 ? "resmi" : "nazik"));
+  const draft = buildMobileDraft(r, activeTone);
+  const body = document.getElementById("sheet-body");
+  const mailto = `mailto:?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+  body.innerHTML = `<div class="sheet-head"><div><h3 class="sheet-title">Hatırlatma · ${esc(r.name)}</h3>`
+    + `<p class="sheet-sub">Gecikmiş: ${esc(fmtMoney(r.overdue_receivable))} · Açık: ${esc(fmtMoney(r.open_receivable))}</p></div>`
+    + `<button type="button" class="sheet-close" id="sheet-close-btn" aria-label="Kapat">×</button></div>`
+    + `<div class="m-tone-row">`
+    + `<button type="button" class="m-tone-btn${activeTone === "nazik" ? " active" : ""}" data-mtone="nazik">Nazik (+7g)</button>`
+    + `<button type="button" class="m-tone-btn${activeTone === "resmi" ? " active" : ""}" data-mtone="resmi">Resmi (+15g)</button>`
+    + `<button type="button" class="m-tone-btn${activeTone === "eskalasyon" ? " active" : ""}" data-mtone="eskalasyon">Eskalasyon</button>`
+    + `</div>`
+    + `<textarea class="m-draft-box" id="m-draft-text">${esc(draft.body)}</textarea>`
+    + `<div class="sheet-actions">`
+    + `<a class="primary-btn" id="m-mailto-btn" href="${mailto}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">E-posta ile aç</a>`
+    + `<button type="button" class="secondary-btn" id="m-wa-btn">WhatsApp</button>`
+    + `</div>`
+    + `<button type="button" class="secondary-btn" id="m-mark-sent-btn" style="width:100%;margin-top:8px">Hatırlatıldı olarak işaretle</button>`;
+
+  document.getElementById("sheet-close-btn").addEventListener("click", closeSheet);
+  body.querySelectorAll("[data-mtone]").forEach((btn) => {
+    btn.addEventListener("click", () => openReminderSheet(code, btn.dataset.mtone));
+  });
+  document.getElementById("m-wa-btn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(draft.wa); showToast("WhatsApp taslağı kopyalandı"); }
+    catch (_) { showToast("Kopyalama desteklenmiyor"); }
+  });
+  document.getElementById("m-mark-sent-btn").addEventListener("click", () => {
+    const map = getMobileReminded();
+    const now = new Date();
+    map[r.code] = { date: `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}`, tone: activeTone };
+    saveMobileReminded(map);
+    renderMobileActions();
+    closeSheet();
+    showToast(`${r.name} hatırlatıldı olarak işaretlendi`);
+  });
+  document.getElementById("sheet-backdrop").classList.add("open");
+}
+
+function renderMobileActions() {
+  const listEl = document.getElementById("mobile-action-list");
+  const badgeEl = document.getElementById("mobile-action-badge");
+  if (!listEl) return;
+  const overdue = SNAP.customer_table
+    .filter((r) => r.overdue_receivable > 0)
+    .sort((a, b) => b.overdue_receivable - a.overdue_receivable);
+  if (badgeEl) badgeEl.textContent = `${overdue.length} müşteri`;
+  const reminded = getMobileReminded();
+  if (!overdue.length) {
+    listEl.innerHTML = `<div class="m-action-row"><div class="m-action-info"><div class="m-action-name">Gecikmiş alacak yok</div><div class="m-action-meta">Tüm müşteriler vadesinde</div></div></div>`;
+  } else {
+    listEl.innerHTML = overdue.map((r) => {
+      const rec = reminded[r.code];
+      return `<div class="m-action-row">`
+        + `<div class="m-action-info">`
+        + `<div class="m-action-name">${esc(r.name)}${rec ? ` · ✓ ${esc(rec.date)}` : ""}</div>`
+        + `<div class="m-action-meta">Gecikmiş: <strong>${esc(fmtCompact(r.overdue_receivable))}</strong> · Açık: ${esc(fmtCompact(r.open_receivable))}</div>`
+        + `</div>`
+        + `<button type="button" class="m-remind-btn" data-mremind="${esc(r.code)}">Hatırlat</button>`
+        + `</div>`;
+    }).join("");
+    listEl.querySelectorAll("[data-mremind]").forEach((btn) => {
+      btn.addEventListener("click", () => openReminderSheet(btn.dataset.mremind));
+    });
+  }
+  const chk = document.getElementById("m-weekly-rule");
+  if (chk) {
+    let rules = { weeklyEnabled: true };
+    try { rules = Object.assign(rules, JSON.parse(localStorage.getItem("core_v1_action_rules_v1") || "{}")); } catch (_) {}
+    chk.checked = !!rules.weeklyEnabled;
+    if (!chk.dataset.bound) {
+      chk.dataset.bound = "1";
+      chk.addEventListener("change", () => {
+        let curRules = { weeklyEnabled: true, approvalRequired: true };
+        try { curRules = Object.assign(curRules, JSON.parse(localStorage.getItem("core_v1_action_rules_v1") || "{}")); } catch (_) {}
+        curRules.weeklyEnabled = chk.checked;
+        try { localStorage.setItem("core_v1_action_rules_v1", JSON.stringify(curRules)); } catch (_) {}
+        showToast(chk.checked ? "Haftalık onaylı özet aktif" : "Haftalık özet duraklatıldı");
+      });
+    }
+  }
 }
 
 function closeSheet() {
@@ -2621,6 +2866,7 @@ function renderAll() {
   renderHomeTab();
   renderTrendTab();
   renderRiskTab();
+  renderMobileActions();
   renderFirmsTab();
 }
 

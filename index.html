@@ -917,8 +917,300 @@ select {
 }
 .balance-foot strong { color: var(--navy-ink); }
 
+/* Aksiyon Merkezi */
+.grid-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.nav-pill {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-variant-numeric: tabular-nums;
+}
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.action-row:hover {
+  border-color: #cbd5e1;
+  background: #f8fbff;
+}
+.action-row-main { min-width: 0; }
+.action-row-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.action-row-meta {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.action-row-meta strong { color: var(--warn); font-weight: 600; }
+.action-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.btn-primary-sm {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease;
+}
+.btn-primary-sm:hover { background: #0066b8; }
+.btn-ghost-sm {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ghost-sm:hover { background: var(--bg); border-color: #cbd5e1; }
+.reminded-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.quick-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rule-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+.rule-card strong { display: block; font-size: 0.87rem; color: var(--ink); }
+.rule-card p { margin: 3px 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+.rule-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.rule-select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: #ffffff;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-track {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.switch-track::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+  transition: transform 150ms ease;
+}
+.switch input:checked + .switch-track { background: var(--accent); }
+.switch input:checked + .switch-track::after { transform: translateX(16px); }
+.safety-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid #cfe4f7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.79rem;
+  color: var(--ink);
+}
+.safety-box span { color: var(--muted); display: block; font-size: 0.74rem; margin-top: 2px; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 43, 70, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%;
+  max-width: 600px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(16, 43, 70, 0.22);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h3 { margin: 0; font-size: 1.04rem; color: var(--ink); }
+.modal-head p { margin: 3px 0 0; font-size: 0.8rem; color: var(--muted); }
+.modal-body {
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tone-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tone-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tone-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.field-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.field-input, .field-textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: #ffffff;
+}
+.field-textarea { min-height: 158px; resize: vertical; line-height: 1.5; }
+.field-input:focus, .field-textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--line);
+  background: #fbfcfe;
+}
+.modal-foot-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.action-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(16, 43, 70, 0.28);
+  z-index: 80;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.action-toast.show { opacity: 1; transform: translateY(0); }
+
 @media (max-width: 1120px) {
-  .grid-rev, .grid-due, .grid-score { grid-template-columns: 1fr; }
+  .grid-rev, .grid-due, .grid-score, .grid-actions { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
   .brief { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -987,6 +1279,11 @@ select {
       <a href="#denge">
         <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7"><path d="M3 7h14M3 13h14M7 4v12M13 4v12"/></svg>
         Alacak &amp; Borç
+      </a>
+      <a href="#aksiyonlar">
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7"><path d="M10 3a4.5 4.5 0 0 1 4.5 4.5v3.2l1.3 2a.7.7 0 0 1-.6 1.1H4.8a.7.7 0 0 1-.6-1.1l1.3-2V7.5A4.5 4.5 0 0 1 10 3Z"/><path d="M8.3 15.8a1.9 1.9 0 0 0 3.4 0"/></svg>
+        Aksiyon Merkezi
+        <span class="nav-pill" id="nav-overdue-count"></span>
       </a>
     </nav>
   </aside>
@@ -1321,9 +1618,142 @@ select {
           <span>Net pozisyon (Alacak − Borç): <strong>4.522.381 TL</strong></span>
         </div>
       </section>
+
+      <div class="section-heading" id="aksiyonlar" style="margin-top:26px">
+        <div>
+          <h2>Aksiyon Merkezi</h2>
+          <p>Gecikmiş alacaklar için tek tıkla ödeme hatırlatması oluşturun ve haftalık onaylı otomasyon kurallarını yönetin.</p>
+        </div>
+        <button type="button" class="action" id="export-rules-btn">Kural politikasını indir (JSON)</button>
+      </div>
+      <section class="grid-actions" aria-label="Aksiyon Merkezi ve otomasyon kuralları">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Öncelikli tahsilat kuyruğu</h3>
+              <p class="panel-sub" id="action-queue-sub">Vadesi geçmiş müşteriler tutara göre önceliklendirilir</p>
+            </div>
+            <span class="badge badge-warn" id="action-queue-badge">0 aksiyon</span>
+          </div>
+          <div class="action-list" id="action-queue-list"></div>
+          <div class="quick-strip">
+            <button type="button" class="btn-ghost-sm" id="open-digest-btn">Haftalık yönetici özeti taslağı</button>
+            <button type="button" class="btn-ghost-sm" id="export-vendors-csv">Tedarikçi ödeme listesi (CSV)</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Otomatik hatırlatma kuralları</h3>
+              <p class="panel-sub">On-prem SMTP / Microsoft 365 bağlantısı ile zamanlanmış gönderim politikası</p>
+            </div>
+            <span class="badge badge-ok" id="rules-mode-badge">Onaylı taslak</span>
+          </div>
+          <div class="rule-list">
+            <div class="rule-card">
+              <div>
+                <strong>Haftalık gecikmiş alacak özeti</strong>
+                <p>Vadesi geçen müşterileri ve toplam riski her hafta yönetim ekibine özet e-posta olarak hazırlar.</p>
+                <div class="rule-controls">
+                  <select id="rule-weekly-day" class="rule-select" aria-label="Haftalık özet günü">
+                    <option value="MON">Her Pazartesi</option>
+                    <option value="TUE">Her Salı</option>
+                    <option value="WED">Her Çarşamba</option>
+                    <option value="FRI">Her Cuma</option>
+                  </select>
+                  <select id="rule-weekly-time" class="rule-select" aria-label="Haftalık özet saati">
+                    <option value="08:30">08:30</option>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                  </select>
+                </div>
+              </div>
+              <label class="switch" aria-label="Haftalık özet aktif">
+                <input type="checkbox" id="rule-weekly-enabled" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="rule-card">
+              <div>
+                <strong>Kademeli müşteri ödeme hatırlatması</strong>
+                <p>+7 gün nazik hatırlatma, +15 gün resmi takip, +30 gün üstü finans &amp; satış eskalasyonu oluşturur.</p>
+              </div>
+              <label class="switch" aria-label="Kademeli hatırlatma aktif">
+                <input type="checkbox" id="rule-stepped-enabled" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="rule-card">
+              <div>
+                <strong>Aylık cari bakiye mutabakat taslağı</strong>
+                <p>Her ayın 28'inde açık bakiyesi bulunan müşteriler için muhasebe mutabakat e-postası hazırlar.</p>
+              </div>
+              <label class="switch" aria-label="Aylık mutabakat aktif">
+                <input type="checkbox" id="rule-recon-enabled">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="safety-box">
+            <div>
+              <strong>Göndermeden önce onayıma sun (Taslak modu)</strong>
+              <span>Açıkken hiçbir müşteriye otomatik e-posta gönderilmez; taslaklar onay kuyruğuna düşer.</span>
+            </div>
+            <label class="switch" aria-label="İnsan onayı zorunlu">
+              <input type="checkbox" id="rule-approval-required" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </article>
+      </section>
     </div>
   </main>
 </div>
+
+<div class="modal-backdrop" id="action-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="modal-title">Ödeme Hatırlatma Taslağı</h3>
+        <p id="modal-sub">Müşteri bakiyesine göre otomatik oluşturuldu</p>
+      </div>
+      <button type="button" class="btn-ghost-sm" id="modal-close-btn" aria-label="Kapat">Kapat</button>
+    </div>
+    <div class="modal-body">
+      <div class="tone-tabs" id="modal-tone-tabs">
+        <button type="button" class="tone-btn active" data-tone="nazik">Nazik (+7 gün)</button>
+        <button type="button" class="tone-btn" data-tone="resmi">Resmi (+15 gün)</button>
+        <button type="button" class="tone-btn" data-tone="eskalasyon">Eskalasyon (+30 gün)</button>
+      </div>
+      <div>
+        <label class="field-label" for="modal-to">Alıcı e-posta</label>
+        <input id="modal-to" class="field-input" type="email" placeholder="finans@musteri.com">
+      </div>
+      <div>
+        <label class="field-label" for="modal-subject">Konu</label>
+        <input id="modal-subject" class="field-input" type="text">
+      </div>
+      <div>
+        <label class="field-label" for="modal-body">Mesaj metni</label>
+        <textarea id="modal-body" class="field-textarea"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-foot-group">
+        <a id="modal-mailto" class="btn-primary-sm" href="#">E-posta istemcisinde aç</a>
+        <button type="button" class="btn-ghost-sm" id="modal-copy-email">Metni kopyala</button>
+        <button type="button" class="btn-ghost-sm" id="modal-copy-wa">WhatsApp taslağı</button>
+      </div>
+      <button type="button" class="btn-ghost-sm" id="modal-mark-sent">Hatırlatıldı işaretle</button>
+    </div>
+  </div>
+</div>
+
+<div class="action-toast" id="action-toast" role="status" aria-live="polite"></div>
 
 <div class="chart-tip" id="chart-tip" role="tooltip" aria-hidden="true"></div>
 
@@ -1773,8 +2203,15 @@ function renderTable() {
     + `<td class="num">${fmtPct(r.disp_share)}</td>`
     + `<td class="num">${esc(fmtMoney(r.open_receivable))}</td>`
     + `<td class="num${r.overdue_receivable > 0 ? " overdue-cell" : ""}">${esc(fmtMoney(r.overdue_receivable))}</td>`
-    + `<td><span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span></td></tr>`
+    + `<td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="badge badge-${statusCls(r.status)}">${esc(r.status)}</span>${r.overdue_receivable > 0 ? `<button type="button" class="btn-ghost-sm row-remind-btn" data-remind-code="${esc(r.code)}" style="padding:2px 7px;font-size:0.71rem">Hatırlat</button>` : ""}</div></td></tr>`
   ).join("");
+
+  tbody.querySelectorAll(".row-remind-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openReminderModal(btn.dataset.remindCode);
+    });
+  });
 
   tbody.querySelectorAll("tr").forEach((tr) => {
     const toggle = () => {
@@ -1916,6 +2353,7 @@ function renderProfitabilityAndVendors() {
   renderProfitabilityAndVendors();
   renderAging(aging);
   renderTable();
+  renderActionCenter();
 
   const revTotal = revSum || 1;
   document.querySelectorAll('.bar-item[data-kind="rev"], .bar-item[data-kind="due"]').forEach((el) => {
@@ -2018,6 +2456,400 @@ document.getElementById("export-csv").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(url);
 });
+
+// ---- Aksiyon Merkezi (Action Center) ----
+const REMINDED_STORAGE_KEY = "core_v1_reminded_v1";
+const RULES_STORAGE_KEY = "core_v1_action_rules_v1";
+
+function loadJsonStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function saveJsonStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+}
+
+const DEFAULT_RULES = {
+  weeklyEnabled: true,
+  weeklyDay: "MON",
+  weeklyTime: "09:00",
+  steppedEnabled: true,
+  reconEnabled: false,
+  approvalRequired: true,
+};
+
+let actionRules = Object.assign({}, DEFAULT_RULES, loadJsonStore(RULES_STORAGE_KEY, {}));
+let remindedMap = loadJsonStore(REMINDED_STORAGE_KEY, {});
+let activeModalCtx = { mode: "customer", code: null, tone: "nazik" };
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("action-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function suggestToneForCustomer(r) {
+  const ratio = r.open_receivable > 0 ? r.overdue_receivable / r.open_receivable : 0;
+  if (ratio >= 0.45 || r.overdue_receivable >= 400000) return "eskalasyon";
+  if (ratio >= 0.25 || r.overdue_receivable >= 150000) return "resmi";
+  return "nazik";
+}
+
+function toneLabel(tone) {
+  if (tone === "eskalasyon") return "+30g · Eskalasyon";
+  if (tone === "resmi") return "+15g · Resmi";
+  return "+7g · Nazik";
+}
+
+function buildCustomerDraft(r, tone) {
+  const emailSlug = String(r.name || r.code).toLowerCase()
+    .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+    .replace(/[^a-z0-9]+/g, "").slice(0, 18) || "musteri";
+  const to = `finans@${emailSlug}.com.tr`;
+  const overdueStr = fmtMoney(r.overdue_receivable);
+  const openStr = fmtMoney(r.open_receivable);
+
+  if (tone === "eskalasyon") {
+    return {
+      to,
+      subject: `Acil Ödeme Hatırlatması — ${r.name} (${overdueStr} vadesi geçmiş bakiye)`,
+      body: `Sayın ${r.name} Finans ve Yönetim Ekibi,
+
+${SNAP.as_of} itibarıyla cari hesabınızda toplam ${openStr} açık bakiye bulunmakta olup, bunun ${overdueStr} tutarındaki kısmı vadesini aşmıştır.
+
+Sevkiyat ve kredi limit akışımızın kesintiye uğramaması adına, ilgili tutarın en geç 2 iş günü içerisinde ödenmesini ve dekontun tarafımızla paylaşılmasını rica ederiz.
+
+Bilgilerinize sunar, iyi çalışmalar dileriz.
+Finans Yönetimi`,
+      whatsapp: `Merhaba, ${r.name} cari hesabında ${SNAP.as_of} itibarıyla ${overdueStr} vadesi geçmiş bakiye (toplam açık ${openStr}) görünmektedir. Ödeme planı ve dekontu bugün paylaşabilir misiniz?`,
+    };
+  }
+  if (tone === "resmi") {
+    return {
+      to,
+      subject: `Vadesi Geçen Bakiye Bildirimi — ${r.name} (${overdueStr})`,
+      body: `Sayın ${r.name} Muhasebe & Finans Departmanı,
+
+Cari hesap kayıtlarımıza göre (${SNAP.as_of}) toplam ${openStr} açık bakiyenizin ${overdueStr} tutarındaki kısmının vadesi geçmiştir.
+
+Ödeme planınızı veya gerçekleştirilmiş bir transfer varsa dekont bilgilerini bizimle paylaşmanızı rica ederiz.
+
+Saygılarımızla,
+Finans Departmanı`,
+      whatsapp: `Merhaba ${r.name} finans ekibi, ${SNAP.as_of} itibarıyla ${overdueStr} vadesi geçen bakiyeniz hakkında güncel ödeme planınızı paylaşabilir misiniz? Teşekkürler.`,
+    };
+  }
+  return {
+    to,
+    subject: `Ödeme Hatırlatması — ${r.name} (${overdueStr})`,
+    body: `Merhaba ${r.name} Finans Ekibi,
+
+Kısa bir hatırlatma olarak paylaşmak isteriz: ${SNAP.as_of} itibarıyla cari hesabınızda vadesi geçmiş ${overdueStr} (toplam tahsil edilecek ${openStr}) bakiye görünmektedir.
+
+Ödemeniz gerçekleştiyse bu mesajı dikkate almayabilirsiniz; planlanan ödeme tarihini paylaşırsanız memnun oluruz.
+
+İyi çalışmalar dileriz.`,
+    whatsapp: `Merhaba, küçük bir hatırlatma: ${r.name} hesabında ${overdueStr} vadesi geçmiş bakiye görünmektedir. Ödeme gerçekleştiyse dikkate almayınız, teşekkürler.`,
+  };
+}
+
+function buildDigestDraft() {
+  const overdueList = SNAP.customer_table
+    .filter((r) => r.overdue_receivable > 0)
+    .sort((a, b) => b.overdue_receivable - a.overdue_receivable);
+  const totalOverdue = overdueList.reduce((a, r) => a + r.overdue_receivable, 0);
+  const totalOpen = SNAP.customer_table.reduce((a, r) => a + r.open_receivable, 0);
+  const lines = overdueList.map((r, i) =>
+    `${i + 1}. ${r.name} (${r.code}): Gecikmiş ${fmtMoney(r.overdue_receivable)} / Toplam açık ${fmtMoney(r.open_receivable)}`
+  ).join("\n");
+  return {
+    to: "yonetim@firma.com.tr",
+    subject: `Haftalık Tahsilat & Nakit Özeti — ${SNAP.as_of} (Gecikmiş: ${fmtMoney(totalOverdue)})`,
+    body: `Merhaba,
+
+${SNAP.as_of} tarihli Core v1 haftalık tahsilat özeti aşağıdadır:
+
+• Toplam tahsil edilecek alacak: ${fmtMoney(totalOpen)}
+• Toplam gecikmiş alacak: ${fmtMoney(totalOverdue)} (${overdueList.length} müşteri)
+
+Öncelikli takip listesi:
+${lines || "Gecikmiş alacak bulunmamaktadır."}
+
+Detaylar için Core v1 Finansal İzleme Panelini inceleyebilirsiniz.`,
+    whatsapp: `Core v1 Haftalık Özet (${SNAP.as_of}): Toplam gecikmiş alacak ${fmtMoney(totalOverdue)} (${overdueList.length} müşteri). İlk sırada: ${overdueList[0] ? overdueList[0].name + " (" + fmtMoney(overdueList[0].overdue_receivable) + ")" : "Yok"}.`,
+  };
+}
+
+function syncModalMailto() {
+  const to = document.getElementById("modal-to").value.trim();
+  const subject = document.getElementById("modal-subject").value;
+  const body = document.getElementById("modal-body").value;
+  const link = document.getElementById("modal-mailto");
+  if (link) {
+    link.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+}
+
+function populateModal() {
+  const toneTabs = document.getElementById("modal-tone-tabs");
+  const markBtn = document.getElementById("modal-mark-sent");
+  let draft;
+  if (activeModalCtx.mode === "digest") {
+    draft = buildDigestDraft();
+    document.getElementById("modal-title").textContent = "Haftalık Yönetici Özeti Taslağı";
+    document.getElementById("modal-sub").textContent = "İç yönetim ve finans ekibi için otomatik derlendi";
+    if (toneTabs) toneTabs.style.display = "none";
+    if (markBtn) markBtn.style.display = "none";
+  } else {
+    const r = getCustomer(activeModalCtx.code);
+    if (!r) return;
+    draft = buildCustomerDraft(r, activeModalCtx.tone);
+    document.getElementById("modal-title").textContent = `Ödeme Hatırlatması · ${r.name}`;
+    document.getElementById("modal-sub").textContent = `Gecikmiş: ${fmtMoney(r.overdue_receivable)} · Toplam tahsil edilecek: ${fmtMoney(r.open_receivable)}`;
+    if (toneTabs) {
+      toneTabs.style.display = "flex";
+      toneTabs.querySelectorAll(".tone-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tone === activeModalCtx.tone);
+      });
+    }
+    if (markBtn) markBtn.style.display = "inline-block";
+  }
+  document.getElementById("modal-to").value = draft.to;
+  document.getElementById("modal-subject").value = draft.subject;
+  document.getElementById("modal-body").value = draft.body;
+  activeModalCtx.whatsappText = draft.whatsapp;
+  syncModalMailto();
+}
+
+function openReminderModal(code) {
+  const r = getCustomer(code);
+  if (!r) return;
+  activeModalCtx = { mode: "customer", code: r.code, tone: suggestToneForCustomer(r) };
+  populateModal();
+  const backdrop = document.getElementById("action-modal");
+  if (backdrop) backdrop.hidden = false;
+}
+
+function openDigestModal() {
+  activeModalCtx = { mode: "digest", code: null, tone: "resmi" };
+  populateModal();
+  const backdrop = document.getElementById("action-modal");
+  if (backdrop) backdrop.hidden = false;
+}
+
+function closeActionModal() {
+  const backdrop = document.getElementById("action-modal");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function syncRulesUI() {
+  const el = (id) => document.getElementById(id);
+  if (el("rule-weekly-enabled")) el("rule-weekly-enabled").checked = !!actionRules.weeklyEnabled;
+  if (el("rule-weekly-day")) el("rule-weekly-day").value = actionRules.weeklyDay || "MON";
+  if (el("rule-weekly-time")) el("rule-weekly-time").value = actionRules.weeklyTime || "09:00";
+  if (el("rule-stepped-enabled")) el("rule-stepped-enabled").checked = !!actionRules.steppedEnabled;
+  if (el("rule-recon-enabled")) el("rule-recon-enabled").checked = !!actionRules.reconEnabled;
+  if (el("rule-approval-required")) el("rule-approval-required").checked = !!actionRules.approvalRequired;
+  const badge = el("rules-mode-badge");
+  if (badge) {
+    badge.textContent = actionRules.approvalRequired ? "Onaylı taslak" : "Otomatik gönderim";
+    badge.className = `badge ${actionRules.approvalRequired ? "badge-ok" : "badge-warn"}`;
+  }
+}
+
+function renderActionCenter() {
+  const overdue = SNAP.customer_table
+    .filter((r) => r.overdue_receivable > 0)
+    .sort((a, b) => b.overdue_receivable - a.overdue_receivable);
+  const navPill = document.getElementById("nav-overdue-count");
+  if (navPill) {
+    navPill.textContent = String(overdue.length);
+    navPill.style.display = overdue.length ? "inline-block" : "none";
+  }
+  const badge = document.getElementById("action-queue-badge");
+  if (badge) {
+    badge.textContent = `${overdue.length} öncelikli müşteri`;
+    badge.className = `badge ${overdue.length ? "badge-warn" : "badge-ok"}`;
+  }
+  const totalOverdue = overdue.reduce((a, r) => a + r.overdue_receivable, 0);
+  const sub = document.getElementById("action-queue-sub");
+  if (sub) {
+    sub.textContent = overdue.length
+      ? `Toplam ${fmtMoney(totalOverdue)} gecikmiş alacak için hazır hatırlatma taslakları`
+      : "Tüm müşteriler vadesinde — gecikmiş alacak bulunmuyor";
+  }
+  const listEl = document.getElementById("action-queue-list");
+  if (listEl) {
+    if (!overdue.length) {
+      listEl.innerHTML = `<div class="action-row"><div class="action-row-main"><div class="action-row-title">Gecikmiş alacak yok</div><div class="action-row-meta">Tüm tahsilatlar planlanan vade içinde.</div></div></div>`;
+    } else {
+      listEl.innerHTML = overdue.map((r) => {
+        const tone = suggestToneForCustomer(r);
+        const rec = remindedMap[r.code];
+        const sentTag = rec ? `<span class="reminded-tag">Hatırlatıldı · ${esc(rec.date)}</span>` : "";
+        return `<div class="action-row">`
+          + `<div class="action-row-main">`
+          + `<div class="action-row-title"><span>${esc(r.name)}</span><span class="badge badge-${tone === "eskalasyon" ? "risk" : "warn"}">${esc(toneLabel(tone))}</span>${sentTag}</div>`
+          + `<div class="action-row-meta">Gecikmiş: <strong>${esc(fmtMoney(r.overdue_receivable))}</strong> · Toplam tahsil edilecek: ${esc(fmtMoney(r.open_receivable))}</div>`
+          + `</div>`
+          + `<div class="action-row-actions">`
+          + `<button type="button" class="btn-primary-sm queue-remind-btn" data-code="${esc(r.code)}">Hatırlat</button>`
+          + `</div></div>`;
+      }).join("");
+      listEl.querySelectorAll(".queue-remind-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openReminderModal(btn.dataset.code));
+      });
+    }
+  }
+  syncRulesUI();
+}
+
+// Bind modal & rule events
+["modal-to", "modal-subject", "modal-body"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", syncModalMailto);
+});
+document.querySelectorAll("#modal-tone-tabs .tone-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeModalCtx.tone = btn.dataset.tone;
+    populateModal();
+  });
+});
+const closeBtn = document.getElementById("modal-close-btn");
+if (closeBtn) closeBtn.addEventListener("click", closeActionModal);
+const modalBackdrop = document.getElementById("action-modal");
+if (modalBackdrop) {
+  modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeActionModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modalBackdrop.hidden) closeActionModal(); });
+}
+const copyEmailBtn = document.getElementById("modal-copy-email");
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    const text = `Konu: ${document.getElementById("modal-subject").value}
+
+${document.getElementById("modal-body").value}`;
+    try { await navigator.clipboard.writeText(text); showToast("E-posta taslağı panoya kopyalandı."); }
+    catch (_) { showToast("Kopyalama desteklenmiyor — metni manuel seçebilirsiniz."); }
+  });
+}
+const copyWaBtn = document.getElementById("modal-copy-wa");
+if (copyWaBtn) {
+  copyWaBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(activeModalCtx.whatsappText || ""); showToast("WhatsApp taslağı panoya kopyalandı."); }
+    catch (_) { showToast("Kopyalama desteklenmiyor."); }
+  });
+}
+const markSentBtn = document.getElementById("modal-mark-sent");
+if (markSentBtn) {
+  markSentBtn.addEventListener("click", () => {
+    if (activeModalCtx.mode !== "customer" || !activeModalCtx.code) return;
+    const now = new Date();
+    const d = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}`;
+    remindedMap[activeModalCtx.code] = { date: d, tone: activeModalCtx.tone };
+    saveJsonStore(REMINDED_STORAGE_KEY, remindedMap);
+    renderActionCenter();
+    closeActionModal();
+    showToast("Hatırlatma kaydı işlendi.");
+  });
+}
+const openDigestBtn = document.getElementById("open-digest-btn");
+if (openDigestBtn) openDigestBtn.addEventListener("click", openDigestModal);
+
+const exportVendorsBtn = document.getElementById("export-vendors-csv");
+if (exportVendorsBtn) {
+  exportVendorsBtn.addEventListener("click", () => {
+    const vendors = SNAP.vendor_table || [];
+    const rows = [
+      ["Tedarikci Kodu", "Tedarikci", "Alim Toplami (" + CUR + ")", "Odenen", "Acik Borc", "Gecikmis Borc", "Durum"],
+      ...vendors.map((v) => [v.code, v.name, v.net_expense.toFixed(2), v.paid_amount.toFixed(2), v.open_payable.toFixed(2), v.overdue_payable.toFixed(2), v.status]),
+    ];
+    const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `core-v1-tedarikci-odeme-listesi-${SNAP.as_of}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Tedarikçi ödeme listesi indirildi.");
+  });
+}
+
+["rule-weekly-enabled", "rule-weekly-day", "rule-weekly-time", "rule-stepped-enabled", "rule-recon-enabled", "rule-approval-required"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("change", () => {
+    actionRules = {
+      weeklyEnabled: document.getElementById("rule-weekly-enabled").checked,
+      weeklyDay: document.getElementById("rule-weekly-day").value,
+      weeklyTime: document.getElementById("rule-weekly-time").value,
+      steppedEnabled: document.getElementById("rule-stepped-enabled").checked,
+      reconEnabled: document.getElementById("rule-recon-enabled").checked,
+      approvalRequired: document.getElementById("rule-approval-required").checked,
+    };
+    saveJsonStore(RULES_STORAGE_KEY, actionRules);
+    syncRulesUI();
+    showToast("Otomasyon kuralı kaydedildi.");
+  });
+});
+
+const exportRulesBtn = document.getElementById("export-rules-btn");
+if (exportRulesBtn) {
+  exportRulesBtn.addEventListener("click", () => {
+    const policy = {
+      schema_version: "1.0",
+      exported_at: new Date().toISOString(),
+      approval_mode: actionRules.approvalRequired ? "draft_only" : "auto_send",
+      dry_run: !!actionRules.approvalRequired,
+      timezone: "Europe/Istanbul",
+      rules: [
+        {
+          id: "weekly-overdue-digest",
+          name: "Haftalık gecikmiş alacak özeti",
+          enabled: !!actionRules.weeklyEnabled,
+          schedule: { frequency: "weekly", day: actionRules.weeklyDay, time: actionRules.weeklyTime },
+          channel: "email",
+          audience: "internal_exec",
+        },
+        {
+          id: "stepped-customer-reminder",
+          name: "Kademeli müşteri ödeme hatırlatması",
+          enabled: !!actionRules.steppedEnabled,
+          tiers: [
+            { min_days: 7, tone: "nazik" },
+            { min_days: 15, tone: "resmi", cc_sales: true },
+            { min_days: 30, tone: "eskalasyon", cc_sales: true, cc_cfo: true },
+          ],
+          require_human_approval: !!actionRules.approvalRequired,
+        },
+        {
+          id: "monthly-reconciliation",
+          name: "Aylık cari bakiye mutabakat taslağı",
+          enabled: !!actionRules.reconEnabled,
+          schedule: { frequency: "monthly", day_of_month: 28, time: "14:00" },
+          require_human_approval: true,
+        },
+      ],
+    };
+    const blob = new Blob([JSON.stringify(policy, null, 2)], { type: "application/json;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reminder-rules.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("reminder-rules.json indirildi (on-prem deploy için hazır).");
+  });
+}
 
 renderAll();
 </script>
