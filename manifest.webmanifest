@@ -1,13 +1,11 @@
 {
-  "name": "Core v1 · Finansal İzleme",
+  "name": "Core v1",
   "short_name": "Core v1",
-  "description": "C-Level Finansal İzleme Paneli (ERP salt okunur)",
+  "description": "Core v1 finansal izleme paneli",
   "start_url": "./mobile.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f7f8fa",
-  "theme_color": "#102b46",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "tr",
   "icons": [
     {
