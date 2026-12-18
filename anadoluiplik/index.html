@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Core v1 · Anadolu İplik">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Core v1 · Yönetici Girişi</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #102b46;
+  --ink-soft: #27435e;
+  --muted: #526a80;
+  --line: #dce6ee;
+  --paper: #f7f8fa;
+  --white: #ffffff;
+  --blue: #0078d4;
+  --blue-soft: #e8f3fc;
+  --risk: #b42318;
+  --risk-bg: #fef3f2;
+  --risk-border: #fecdca;
+}
+* { box-sizing: border-box; }
+html {
+  height: 100%;
+  background: var(--paper);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  z-index: 50;
+  pointer-events: none;
+}
+.shell { width: 100%; max-width: 420px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.tenant-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #0d1620;
+  border: 1px solid #1e2d3d;
+}
+.tenant-logo-img { height: 24px; width: auto; display: block; object-fit: contain; }
+.tenant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.tenant-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--blue); }
+h1 { margin: 0 0 6px; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+.subtitle { margin: 0 0 20px; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.alert {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--risk-bg);
+  border: 1px solid var(--risk-border);
+  color: var(--risk);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.alert.show { display: block; }
+.field { margin-bottom: 14px; }
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  user-select: none;
+  cursor: pointer;
+}
+.remember-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+input[type="text"], input[type="password"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.16);
+}
+button[type="submit"] {
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+button[type="submit"]:hover { background: #193f66; }
+button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
+.footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.footer-meta a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-meta a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+  body {
+    justify-content: flex-start;
+    padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 22px));
+  }
+  .card { padding: 20px 20px 18px; }
+  .brand-row { margin-bottom: 14px; }
+  h1 { font-size: 1.32rem; margin-bottom: 4px; }
+  .subtitle { font-size: 0.8125rem; margin-bottom: 14px; }
+  .field { margin-bottom: 11px; }
+  .footer-meta { margin-top: 14px; padding-top: 12px; }
+}
+@media (display-mode: standalone) {
+  body {
+    justify-content: flex-start;
+    padding-top: max(74px, calc(env(safe-area-inset-top, 0px) + 24px));
+  }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="card">
+    <div class="brand-row">
+      <div class="brand">
+        <svg class="brand-mark" width="40" height="22" viewBox="0 0 64 34" fill="none" aria-hidden="true">
+          <path d="M2 27C10 11 22 2 35 2C45 2 52 8 51 16C48 11 42 9 36 10C26 11 16 19 2 27Z" fill="#00b4d8"/>
+          <path d="M2 27C16 19 26 11 36 10C41 9.5 46 11 49 14C42 13 35 16 34 22C33 27 39 30 48 27C53 25 58 22 62 19C54 29 42 33 29 31C19 30 10 28 2 27Z" fill="#102b46"/>
+          <path d="M22 29C20 20 26 12 36 11C31 15 30 22 35 26C41 30 51 26 62 19C53 27 42 32 31 31C27 31 24 30 22 29Z" fill="#0078d4"/>
+        </svg>
+        <span class="brand-name">Core <span class="version-pill">v1</span></span>
+      </div>
+      <span class="tenant-logo-pill" title="Anadolu İplik"><img src="https://anadoluiplik.com.tr/storage/media/1143/logoheader.svg" alt="Anadolu İplik logosu" class="tenant-logo-img" onerror="this.parentElement.innerHTML='<span class=tenant-dot></span>Anadolu İplik'"></span>
+    </div>
+    <h1>Yönetici Girişi</h1>
+    <p class="subtitle">Finansal izleme paneline erişmek için size tanımlanan yönetici bilgilerini girin.</p>
+    <div id="login-alert" class="alert" role="alert"></div>
+    <form id="login-form" autocomplete="on">
+      <div class="field">
+        <label for="username">Kullanıcı adı</label>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="yonetici@firma.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Şifre</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <label class="remember-row" for="remember-me">
+        <input id="remember-me" type="checkbox" checked>
+        <span>Oturumu bu cihazda açık tut (30 gün)</span>
+      </label>
+      <button id="submit-btn" type="submit">Panele Giriş Yap</button>
+    </form>
+    <div class="footer-meta">
+      <span>Oturum alanı: <strong>anadoluiplik</strong></span>
+      <a href="./mobile.html">Mobil görünüm →</a>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var PAYLOAD_URL = "./web.enc.json";
+  var STORAGE_KEY = "core_v1_tenant_key_anadoluiplik";
+  var form = document.getElementById("login-form");
+  var alertBox = document.getElementById("login-alert");
+  var submitBtn = document.getElementById("submit-btn");
+
+  function showError(msg) {
+    alertBox.textContent = msg;
+    alertBox.classList.add("show");
+  }
+
+  function clearError() {
+    alertBox.textContent = "";
+    alertBox.classList.remove("show");
+  }
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToB64(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function fetchPayload() {
+    var resp = await fetch(PAYLOAD_URL, { cache: "no-store" });
+    if (!resp.ok) throw new Error("fetch_failed");
+    return resp.json();
+  }
+
+  async function decryptWithKey(payload, aesKey) {
+    var iv = b64ToBytes(payload.iv);
+    var ct = b64ToBytes(payload.ct);
+    var plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, aesKey, ct);
+    return new TextDecoder().decode(plainBuf);
+  }
+
+  function mountHtml(html) {
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  var REMEMBER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function clearSavedKeys() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function readSavedKey() {
+    try {
+      var rawLocal = localStorage.getItem(STORAGE_KEY);
+      if (rawLocal) {
+        if (rawLocal.charAt(0) === "{") {
+          var parsed = JSON.parse(rawLocal);
+          if (parsed && parsed.k && (!parsed.exp || Date.now() < parsed.exp)) {
+            return parsed.k;
+          }
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          return rawLocal;
+        }
+      }
+    } catch (e) {}
+    try {
+      var rawSession = sessionStorage.getItem(STORAGE_KEY);
+      if (rawSession) return rawSession;
+    } catch (e) {}
+    return null;
+  }
+
+  async function trySavedSession() {
+    try {
+      var saved = readSavedKey();
+      if (!saved) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Oturum açılıyor...";
+      var rawKey = b64ToBytes(saved);
+      var aesKey = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
+      var payload = await fetchPayload();
+      var html = await decryptWithKey(payload, aesKey);
+      mountHtml(html);
+    } catch (_) {
+      clearSavedKeys();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Panele Giriş Yap";
+    }
+  }
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    clearError();
+    var user = (document.getElementById("username").value || "").trim().toLowerCase();
+    var pass = document.getElementById("password").value || "";
+    var rememberEl = document.getElementById("remember-me");
+    var keepLoggedIn = !rememberEl || rememberEl.checked;
+    if (!user || !pass) {
+      showError("Lütfen kullanıcı adı ve şifre girin.");
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Doğrulanıyor...";
+    try {
+      var payload = await fetchPayload();
+      var salt = b64ToBytes(payload.salt);
+      var baseKey = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(user + ":" + pass),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      var aesKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: payload.iter, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["decrypt"]
+      );
+      var html = await decryptWithKey(payload, aesKey);
+      var exported = new Uint8Array(await crypto.subtle.exportKey("raw", aesKey));
+      var keyB64 = bytesToB64(exported);
+      try { sessionStorage.setItem(STORAGE_KEY, keyB64); } catch (e) {}
+      if (keepLoggedIn) {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ k: keyB64, exp: Date.now() + REMEMBER_TTL_MS })
+          );
+        } catch (e) {}
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      }
+      mountHtml(html);
+    } catch (_) {
+      showError("Kullanıcı adı veya şifre hatalı.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Panele Giriş Yap";
+    }
+  });
+
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    var uEl = document.getElementById("username");
+    if (uEl) uEl.focus();
+  }
+  trySavedSession();
+})();
+</script>
+</body>
+</html>
