@@ -1,0 +1,18 @@
+{
+  "name": "Core v1 · Hakan Kozuva",
+  "short_name": "Hakan Kozuva",
+  "description": "Hakan Kozuva — Core v1 finansal izleme paneli",
+  "start_url": "./mobile.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
